@@ -10,6 +10,7 @@ on:
       - 'javascript-course/**'
       - 'react-course/**'
       - 'node-express-course/**'
+      - 'mongodb-course/**'
       - '.github/workflows/deploy-learning-labs.yml'
   workflow_dispatch:
 permissions:
@@ -36,6 +37,7 @@ jobs:
           cp -R javascript-course _site/javascript-course
           cp -R react-course _site/react-course
           cp -R node-express-course _site/node-express-course
+          cp -R mongodb-course _site/mongodb-course
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
