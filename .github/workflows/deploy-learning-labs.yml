@@ -8,7 +8,7 @@ on:
       - 'html-css-course/**'
       - 'git-github-course/**'
       - 'javascript-course/**'
-      - 'react-course/**'
+      - 'react-course/**'\n      - 'node-express-course/**'
       - '.github/workflows/deploy-learning-labs.yml'
   workflow_dispatch:
 permissions:
@@ -33,7 +33,7 @@ jobs:
           cp -R html-css-course _site/html-css-course
           cp -R git-github-course _site/git-github-course
           cp -R javascript-course _site/javascript-course
-          cp -R react-course _site/react-course
+          cp -R react-course _site/react-course\n          cp -R node-express-course _site/node-express-course
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
