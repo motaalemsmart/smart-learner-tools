@@ -1,4 +1,5 @@
 name: Deploy learning labs to GitHub Pages
+# Includes Python, HTML/CSS, and Git/GitHub interactive labs
 on:
   push:
     branches: [main, master]
