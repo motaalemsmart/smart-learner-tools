@@ -1,0 +1,3 @@
+const API=import.meta.env.VITE_API_URL||'http://localhost:5000/api';
+async function request(path,options={}){const r=await fetch(API+path,{headers:{'Content-Type':'application/json',...(options.headers||{})},...options});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||'تعذر تنفيذ الطلب');return d}
+export const getCourses=()=>request('/courses');export const createCourse=data=>request('/courses',{method:'POST',body:JSON.stringify(data)});export const updateCourse=(id,data)=>request('/courses/'+id,{method:'PATCH',body:JSON.stringify(data)});export const deleteCourse=id=>request('/courses/'+id,{method:'DELETE'});
