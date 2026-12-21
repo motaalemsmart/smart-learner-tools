@@ -1,5 +1,5 @@
 name: Deploy learning labs to GitHub Pages
-# Includes Python, HTML/CSS, and Git/GitHub interactive labs
+# Includes Python, HTML/CSS, Git/GitHub, and JavaScript interactive labs
 on:
   push:
     branches: [main, master]
@@ -7,6 +7,7 @@ on:
       - 'python-course/**'
       - 'html-css-course/**'
       - 'git-github-course/**'
+      - 'javascript-course/**'
       - '.github/workflows/deploy-learning-labs.yml'
   workflow_dispatch:
 permissions:
@@ -30,6 +31,7 @@ jobs:
           cp -R python-course _site/python-course
           cp -R html-css-course _site/html-css-course
           cp -R git-github-course _site/git-github-course
+          cp -R javascript-course _site/javascript-course
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
