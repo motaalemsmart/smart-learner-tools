@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12365b">
+<title>مسار Flutter التفاعلي | المتعلم الذكي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#12365b;--blue:#1d5b99;--gold:#e1b94f;--ink:#19364f;--muted:#62778a;--line:#dce7ef;--pale:#f2f7fb;--white:#fff;--green:#23734b;--shadow:0 12px 32px rgba(18,54,91,.09)}
+*{box-sizing:border-box}body{margin:0;background:#f7f9fc;color:var(--ink);font-family:Cairo,Arial,sans-serif;line-height:1.8}a{color:inherit}.wrap{max-width:1220px;margin:auto;padding:20px}.hero{background:linear-gradient(125deg,#12365b,#1d5b99 70%,#28728a);color:#fff;border-radius:24px;padding:clamp(24px,5vw,48px);box-shadow:var(--shadow);margin:8px 0 20px}.eyebrow{display:inline-block;background:var(--gold);color:#173452;border-radius:30px;padding:5px 13px;font-size:13px;font-weight:800}.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.35;margin:13px 0}.hero p{color:#eaf3fb;max-width:850px;margin:0}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:11px;padding:11px 17px;text-decoration:none;font:700 14px Cairo;cursor:pointer}.btn.gold{background:var(--gold);color:#173452}.btn.light{border:1px solid #bcd0e0;color:#fff;background:transparent}.btn.blue{background:var(--blue);color:#fff}.btn.soft{background:#eaf2f8;color:var(--navy)}.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;align-items:start}.panel,.content-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(18,52,83,.045)}.sidebar{position:sticky;top:12px;padding:16px;max-height:calc(100vh - 24px);overflow:auto}.side-title{font-weight:800;color:var(--navy);font-size:18px;margin:0 0 10px}.progress-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.bar{height:9px;background:#e8eef3;border-radius:30px;overflow:hidden;margin:7px 0 15px}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1d5b99,#e1b94f);transition:width .2s}.lesson-list{display:grid;gap:6px}.lesson-btn{border:1px solid transparent;background:#f7f9fc;text-align:right;padding:9px 11px;border-radius:10px;cursor:pointer;font:600 13px Cairo;color:#34536d;display:flex;gap:8px;align-items:center}.lesson-btn.active{background:#eaf2fb;border-color:#a9c5dd;color:#12365b;font-weight:800}.lesson-btn.done .num{background:#e0f2e8;color:var(--green)}.num{width:25px;height:25px;flex:0 0 25px;border-radius:50%;display:grid;place-items:center;background:#e8eef4;color:#4b657a;font-size:12px}.main{min-width:0}.content-card{padding:clamp(18px,3vw,30px)}.lesson-kicker{color:#a27a17;font-size:13px;font-weight:800}.lesson-title{font-size:clamp(24px,3vw,32px);line-height:1.45;color:var(--navy);margin:5px 0 10px}.lesson-desc{color:#4d6579;margin:0 0 20px}.section-title{font-size:18px;color:var(--navy);margin:20px 0 8px}.concept{background:#f3f7fb;border-right:4px solid var(--gold);padding:13px 16px;border-radius:10px}.codebox{direction:ltr;text-align:left;background:#101d2b;color:#e5eef7;border-radius:13px;overflow:hidden;margin:12px 0}.code-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#1a2d40;color:#c8d7e4;font-size:12px}.codebox pre{margin:0;padding:17px;overflow:auto;font:13px/1.75 Consolas,monospace;white-space:pre}.task{background:#fff9e9;border:1px solid #ead9ad;border-radius:12px;padding:14px;margin:16px 0}.quiz{border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:18px}.quiz-option{display:flex;align-items:flex-start;gap:9px;background:#f7f9fc;padding:9px 11px;border-radius:9px;margin:7px 0;cursor:pointer}.quiz-option input{margin-top:7px;accent-color:#1d5b99}.feedback{display:none;padding:10px 12px;border-radius:9px;margin-top:10px}.feedback.show{display:block}.feedback.good{background:#e8f5ed;color:#22633c}.feedback.bad{background:#fff0ed;color:#8a3428}.lesson-nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.notice{font-size:13px;color:#526a7d;background:#f3f7fb;padding:12px;border-radius:10px;margin-top:18px}.topstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center}.stat strong{display:block;color:var(--navy);font-size:22px}.stat span{font-size:12px;color:var(--muted)}.mobile-toggle{display:none}.footer{text-align:center;color:#708396;font-size:13px;padding:22px}.footer a{color:#174a83;font-weight:800;text-decoration:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.lesson-list{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-toggle{display:inline-flex}.lesson-list.collapsed{display:none}.topstats{grid-template-columns:repeat(3,1fr)}}@media(max-width:520px){.wrap{padding:10px}.hero{border-radius:17px;padding:22px}.lesson-list{grid-template-columns:1fr}.content-card{padding:16px}.topstats{gap:6px}.stat{padding:8px 4px}.stat strong{font-size:18px}.lesson-nav .btn{flex:1}.codebox pre{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<span class="eyebrow">أكاديمية المتعلم الذكي</span>
+<h1>تعلّم Flutter من الصفر إلى بناء تطبيقك</h1>
+<p>مختبر عربي عملي يرافقك في 19 درسًا من أساسيات Dart وWidgets إلى إدارة الحالة وواجهات API والاختبار والمشروع النهائي. تعلّم خطوة بخطوة واحتفظ بتقدمك على جهازك.</p>
+<div class="hero-actions">
+<a class="btn gold" href="https://dartpad.dev/" target="_blank" rel="noopener noreferrer">افتح DartPad للتجربة ↗</a>
+<a class="btn light" href="https://docs.flutter.dev/" target="_blank" rel="noopener noreferrer">توثيق Flutter الرسمي</a>
+<a class="btn light" href="https://motaalemsmart.wordpress.com/courses/flutter-mobile-app-development/">صفحة الدورة النظرية</a>
+</div>
+</header>
+<div class="topstats">
+<div class="stat"><strong id="totalLessons">19</strong><span>درسًا عمليًا</span></div>
+<div class="stat"><strong id="doneCount">0</strong><span>دروس مكتملة</span></div>
+<div class="stat"><strong id="percent">0%</strong><span>نسبة الإنجاز</span></div>
+</div>
+<div class="layout">
+<aside class="panel sidebar">
+<div class="side-title">خطة التعلّم</div>
+<div class="progress-meta"><span>تقدمك في المسار</span><strong id="progressText">0 من 19</strong></div>
+<div class="bar"><span id="progressBar"></span></div>
+<button class="btn soft mobile-toggle" id="toggleLessons" type="button">إظهار / إخفاء الدروس</button>
+<nav class="lesson-list" id="lessonList" aria-label="قائمة الدروس"></nav>
+<div class="tools"><button class="btn soft" id="resetProgress" type="button">إعادة ضبط التقدم</button></div>
+</aside>
+<main class="main">
+<article class="content-card" id="lessonContent" aria-live="polite"></article>
+<div class="notice"><strong>ملاحظة تشغيل الأكواد:</strong> هذا المختبر لا يحتوي على مترجم Flutter مدمج. انسخ أمثلة Dart إلى DartPad أو شغّل مشروع Flutter محليًا وفق توثيق Flutter. بعض أمثلة الواجهات تحتاج إلى قالب Flutter في DartPad أو مشروع محلي مع الحزم المذكورة. حفظ التقدم يتم محليًا في متصفحك فقط.</div>
+</main>
+</div>
+<footer class="footer"><a href="https://motaalemsmart.wordpress.com/learn-programming/">← العودة إلى جميع مسارات البرمجة</a></footer>
+</div>
+<script>
+"use strict";
+const lessons = [
+{title:"مقدمة Flutter واختيار التقنية",desc:"تعرّف إلى Flutter وDart وفكرة بناء تطبيقات متعددة المنصات من قاعدة كود مشتركة، ومتى يكون هذا الاختيار مناسبًا.",concept:"Flutter إطار عمل لبناء واجهات تطبيقات، أما Dart فهي اللغة المستخدمة لكتابة التطبيق. مشاركة الكود لا تعني أن كل تكامل خاص بكل منصة سيعمل تلقائيًا؛ افحص متطلبات المشروع والإضافات قبل الاختيار.",code:"// Dart: أول برنامج\nvoid main() {\n  print('مرحبًا بك في Flutter');\n}",task:"اكتب ثلاثة أهداف لتطبيق تريد بناءه، وحدد المنصات المطلوبة: Android أو iOS أو الويب. اذكر ميزة واحدة قد تحتاج إلى تكامل خاص بالجهاز.",q:"ما اللغة الأساسية المستخدمة لكتابة تطبيقات Flutter؟",opts:["Java","Dart","SQL"],a:1,why:"Dart هي اللغة الأساسية لتطوير تطبيقات Flutter."},
+{title:"إعداد بيئة التطوير",desc:"ثبّت Flutter SDK، وتعرّف إلى أدوات الفحص وإنشاء مشروع جديد وتشغيله.",concept:"يختلف إعداد المحاكي وأدوات Android وiOS بحسب نظام التشغيل. ابدأ بالدليل الرسمي، ثم عالج الملاحظات التي يظهرها flutter doctor.",code:"flutter --version\nflutter doctor\nflutter create smart_learner_app\ncd smart_learner_app\nflutter run",task:"أنشئ مشروعًا باسم smart_learner_app، ثم افتح lib/main.dart وحدد نقطة بداية البرنامج ودالة build.",q:"ما وظيفة الأمر flutter doctor؟",opts:["حذف ملفات المشروع","فحص إعداد Flutter والأدوات المطلوبة","نشر التطبيق تلقائيًا"],a:1,why:"يفحص flutter doctor بيئة التطوير ويعرض الأدوات أو الاعتماديات التي تحتاج إلى إعداد."},
+{title:"أساسيات Dart والمتغيرات",desc:"تعلّم أنواع البيانات والمتغيرات وvar وfinal وconst وطريقة تسمية القيم.",concept:"استخدم نوعًا واضحًا عندما يزيد ذلك من فهم الكود. final يسمح بإسناد القيمة مرة واحدة، بينما const للقيم الثابتة وقت الترجمة.",code:"void main() {\n  String learnerName = 'سارة';\n  int completedLessons = 3;\n  double progress = 0.25;\n  bool isActive = true;\n\n  print(learnerName);\n  print(completedLessons);\n  print(progress);\n  print(isActive);\n}",task:"أنشئ متغيرات لاسم تطبيقك وعدد شاشاته وهل اكتمل تطويره، ثم اطبع ملخصًا بالقيم.",q:"أي نوع بيانات يناسب قيمة true أو false؟",opts:["String","bool","double"],a:1,why:"bool يخزن قيمة منطقية: true أو false."},
+{title:"الشروط والحلقات والدوال",desc:"نظّم منطق التطبيق باستخدام if وfor والدوال ذات القيم المعادة.",concept:"الدوال تقسم البرنامج إلى مهام واضحة. عالج القيم الحدية مثل المقام صفر، ولا تفترض أن مدخلات المستخدم صحيحة.",code:"String progressMessage(int completed) {\n  if (completed >= 5) {\n    return 'أحسنت، تقدمك رائع';\n  }\n  return 'واصل التعلم';\n}\n\nvoid main() {\n  for (int i = 1; i <= 5; i++) {\n    print(progressMessage(i));\n  }\n}",task:"اكتب دالة تستقبل عدد الدروس المكتملة والإجمالي وتعيد النسبة، مع معالجة حالة الإجمالي صفرًا.",q:"ما فائدة الدالة التي تعيد String؟",opts:["تعيد نصًا إلى المستدعي","توقف التطبيق","تنشئ قاعدة بيانات"],a:0,why:"نوع الإرجاع String يعني أن الدالة تعيد قيمة نصية."},
+{title:"القوائم والخرائط والفئات",desc:"اجمع البيانات في List وMap، وعرّف كائنًا بسيطًا باستخدام class.",concept:"List مناسبة للقيم المرتبة، وMap تربط مفتاحًا بقيمة. الفئة تصف بنية كائن وخصائصه وسلوكه.",code:"class Lesson {\n  final String title;\n  bool completed;\n\n  Lesson(this.title, {this.completed = false});\n}\n\nvoid main() {\n  final lessons = <Lesson>[\n    Lesson('مقدمة Flutter'),\n    Lesson('أساسيات Dart'),\n  ];\n  final settings = {'theme': 'light'};\n  print(lessons.length);\n  print(settings['theme']);\n}",task:"أنشئ قائمة من ثلاثة دروس، ثم أضف خاصية completed إلى كل درس واطبع عدد الدروس المكتملة.",q:"أي بنية تربط مفتاحًا بقيمة؟",opts:["Map","for loop","Widget"],a:0,why:"Map تخزن أزواجًا من المفاتيح والقيم."},
+{title:"إنشاء أول تطبيق Flutter",desc:"افهم main وrunApp وMaterialApp وScaffold، وابنِ شاشة ترحيب أولى.",concept:"runApp يضع Widget الجذر في شجرة الواجهة. MaterialApp يوفر إعدادات Material، وScaffold هيكلًا شائعًا للشاشة.",code:"import 'package:flutter/material.dart';\n\nvoid main() {\n  runApp(const MaterialApp(\n    home: Scaffold(\n      body: Center(\n        child: Text('مرحبًا بك في المتعلم الذكي'),\n      ),\n    ),\n  ));\n}",task:"غيّر النص المعروض، ثم أضف AppBar بعنوان التطبيق. شغّل المثال في قالب Flutter.",q:"ما وظيفة runApp؟",opts:["تشغيل قاعدة بيانات","وضع Widget الجذر لواجهة التطبيق","إنشاء ملف APK"],a:1,why:"runApp يبدأ عرض التطبيق من Widget الجذر."},
+{title:"فهم Widgets وواجهة البناء",desc:"تعرّف إلى StatelessWidget وbuild وتركيب العناصر داخل بعضها.",concept:"واجهة Flutter شجرة من Widgets. استخدم StatelessWidget عندما لا تحتفظ الواجهة بحالة داخلية متغيرة، وStatefulWidget عندما تحتاج إلى حالة محلية.",code:"class WelcomeCard extends StatelessWidget {\n  const WelcomeCard({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return const Card(\n      child: Padding(\n        padding: EdgeInsets.all(16),\n        child: Text('خطوة جديدة في التعلم'),\n      ),\n    );\n  }\n}",task:"أنشئ Widget مستقلًا لبطاقة درس تحتوي على عنوان ووصف، ثم استخدمه داخل شاشة التطبيق.",q:"ما الذي تعيده دالة build؟",opts:["Widget","رقم الدرس","ملف إعدادات"],a:0,why:"build تعيد Widget تصف جزءًا من شجرة الواجهة."},
+{title:"النصوص والصور والأيقونات والألوان",desc:"نسّق النصوص، وأضف الصور والأيقونات، وراعِ التباين والاتساق البصري.",concept:"استخدم assets للصور المحلية بعد تعريفها في pubspec.yaml، واكتب نصوصًا بديلة أو تسميات مفهومة للعناصر التفاعلية.",code:"Column(\n  children: const [\n    Icon(Icons.school, size: 42),\n    Text(\n      'المتعلم الذكي',\n      style: TextStyle(\n        fontSize: 22,\n        fontWeight: FontWeight.bold,\n      ),\n    ),\n  ],\n)",task:"صمم بطاقة درس بأيقونة وعنوان ووصف وزر، واجعل الألوان متناسقة مع الهوية البصرية.",q:"أين تعرّف غالبًا الصور المحلية المستخدمة كـ assets؟",opts:["pubspec.yaml","README فقط","ملف SQL"],a:0,why:"يتم تعريف مسارات assets ضمن pubspec.yaml."},
+{title:"Row وColumn وContainer والتخطيط",desc:"رتّب العناصر أفقيًا ورأسيًا، وتحكم في المسافات والأبعاد والخلفيات.",concept:"Row وColumn أدوات تخطيط أساسية. استخدم Expanded وFlexible عندما تحتاج إلى توزيع المساحة، وتجنب الأبعاد الثابتة التي تكسر الشاشات الصغيرة.",code:"Container(\n  padding: const EdgeInsets.all(16),\n  decoration: BoxDecoration(\n    color: Colors.blue.shade50,\n    borderRadius: BorderRadius.circular(14),\n  ),\n  child: const Row(\n    children: [\n      Icon(Icons.book),\n      SizedBox(width: 10),\n      Expanded(child: Text('مسار Flutter')),\n    ],\n  ),\n)",task:"أنشئ بطاقة مرنة لا يخرج نصها عن حدودها عند تضييق الشاشة.",q:"أي Widget يساعد في توزيع المساحة المتبقية داخل Row؟",opts:["Expanded","Text","Icon"],a:0,why:"Expanded يجعل العنصر يشغل المساحة المتاحة داخل Row أو Column."},
+{title:"القوائم والتمرير",desc:"اعرض مجموعات كبيرة باستخدام ListView.builder، وأضف استجابة عند اختيار عنصر.",concept:"ListView.builder ينشئ العناصر عند الحاجة، وهو مناسب للقوائم الطويلة. استخدم مفاتيح ثابتة عند الحاجة للحفاظ على هوية العناصر.",code:"ListView.builder(\n  itemCount: lessons.length,\n  itemBuilder: (context, index) {\n    final lesson = lessons[index];\n    return ListTile(\n      leading: const Icon(Icons.play_lesson),\n      title: Text(lesson.title),\n      onTap: () {\n        // افتح تفاصيل الدرس\n      },\n    );\n  },\n)",task:"اعرض ستة دروس باستخدام ListView.builder، واجعل الضغط على كل عنصر يفتح تفاصيله.",q:"لماذا نستخدم ListView.builder للقوائم الطويلة؟",opts:["لأنه يبني العناصر عند الحاجة","لأنه يحول Dart إلى SQL","لأنه يمنع التمرير"],a:0,why:"يبني ListView.builder العناصر عند الحاجة بدل إنشاء القائمة كاملة دفعة واحدة."},
+{title:"النماذج والتحقق من المدخلات",desc:"أنشئ نموذجًا باستخدام Form وTextFormField، وتحقق من القيم قبل المتابعة.",concept:"التحقق في الواجهة يحسن تجربة المستخدم لكنه لا يغني عن إعادة التحقق في الخادم عند إرسال البيانات.",code:"final formKey = GlobalKey<FormState>();\n\nForm(\n  key: formKey,\n  child: TextFormField(\n    decoration: const InputDecoration(\n      labelText: 'عنوان المهمة',\n    ),\n    validator: (value) {\n      if (value == null || value.trim().isEmpty) {\n        return 'أدخل عنوان المهمة';\n      }\n      return null;\n    },\n  ),\n)\n\n// عند الضغط على زر الحفظ:\n// if (formKey.currentState!.validate()) { ... }",task:"أنشئ نموذج إضافة مهمة بحقل عنوان وحقل وصف، وارفض العنوان الفارغ واعرض رسالة واضحة.",q:"هل يكفي التحقق داخل تطبيق الهاتف لحماية API؟",opts:["نعم دائمًا","لا، يجب التحقق في الخادم أيضًا","لا حاجة لأي تحقق"],a:1,why:"يمكن تجاوز تحقق الواجهة؛ يجب أن يتحقق الخادم من البيانات أيضًا."},
+{title:"التنقل بين الصفحات وتمرير البيانات",desc:"استخدم Navigator للانتقال إلى صفحة التفاصيل والعودة منها.",concept:"مرّر البيانات اللازمة إلى الصفحة الجديدة عبر constructor، ولا تضع معلومات سرية في معاملات التنقل أو السجلات.",code:"Navigator.push(\n  context,\n  MaterialPageRoute(\n    builder: (context) => LessonDetailsPage(\n      title: 'إدارة الحالة',\n    ),\n  ),\n);\n\n// للعودة:\nNavigator.pop(context);",task:"أنشئ صفحة تفاصيل درس تستقبل عنوانه، وأضف زرًا للانتقال وزرًا للعودة.",q:"ما الأمر الشائع للعودة إلى الصفحة السابقة؟",opts:["Navigator.pop(context)","runApp()","ListView.pop()"],a:0,why:"Navigator.pop يزيل الصفحة الحالية من أعلى سجل التنقل."},
+{title:"الحالة والتفاعل باستخدام setState",desc:"حدّث الواجهة عند تغيير البيانات باستخدام StatefulWidget وsetState.",concept:"setState مناسب للحالات المحلية الصغيرة. مع نمو التطبيق وتشارك البيانات بين شاشات عديدة، اختر حل إدارة حالة واضحًا بدل وضع كل المنطق في Widget واحدة.",code:"class CounterCard extends StatefulWidget {\n  const CounterCard({super.key});\n\n  @override\n  State<CounterCard> createState() => _CounterCardState();\n}\n\nclass _CounterCardState extends State<CounterCard> {\n  int completed = 0;\n\n  @override\n  Widget build(BuildContext context) {\n    return Column(children: [\n      Text('الدروس المكتملة: $completed'),\n      ElevatedButton(\n        onPressed: () => setState(() => completed++),\n        child: const Text('إكمال درس'),\n      ),\n    ]);\n  }\n}",task:"أضف زر إعادة تعيين، ورسالة تظهر عند إكمال خمسة دروس.",q:"ماذا تفعل setState؟",opts:["تخبر Flutter أن الحالة تغيرت ويجب إعادة بناء الواجهة","تنشر التطبيق","تثبت حزمة خارجية"],a:0,why:"setState تعلن عن تغيير حالة محلية وتطلب إعادة بناء الواجهة المتأثرة."},
+{title:"قراءة JSON واستهلاك API",desc:"أرسل طلب HTTP، وافحص status code، وحوّل JSON إلى بيانات يمكن عرضها.",concept:"استخدم حزمة http بعد إضافتها إلى pubspec.yaml. المثال التالي يحتاج إلى استبدال العنوان التوضيحي بخدمة تملكها، مع التعامل مع المهلات والأخطاء وشكل البيانات الفعلي.",code:"import 'dart:convert';\nimport 'package:http/http.dart' as http;\n\nFuture<List<dynamic>> fetchLessons() async {\n  final uri = Uri.parse('https://example.com/api/lessons');\n  final response = await http.get(uri);\n  if (response.statusCode != 200) {\n    throw Exception('تعذر تحميل الدروس');\n  }\n  return jsonDecode(response.body) as List<dynamic>;\n}",task:"صمم Repository يعيد بيانات تجريبية أولًا، ثم جهّز واجهة لعرض التحميل والنجاح والقائمة الفارغة والخطأ.",q:"ماذا يجب أن تفعل إذا لم يكن status code ناجحًا؟",opts:["تتعامل مع الخطأ ولا تفترض نجاح التحويل","تعرض JSON كما هو دائمًا","تغلق التطبيق مباشرة"],a:0,why:"افحص نتيجة HTTP وتعامل مع الفشل برسالة مناسبة أو استثناء مضبوط."},
+{title:"التخزين المحلي والعمل دون اتصال",desc:"احفظ تفضيلات المستخدم وتقدم الدروس محليًا، وحدد ما يحتاج إلى مزامنة لاحقًا.",concept:"اختيار التخزين يعتمد على نوع البيانات: تفضيلات بسيطة أو بيانات منظمة أو ملفات. فكر في النسخ الاحتياطي والتعارض عند المزامنة قبل إضافة خادم.",code:"// مثال تصوري لمفتاح تفضيل محلي\nconst progressKey = 'completed_lesson_ids';\n\n// اختر حزمة تخزين مناسبة للمشروع،\n// ثم نفّذ read/write داخل طبقة repository.",task:"احفظ قائمة معرفات الدروس المكتملة، ثم اختبر استعادتها بعد إعادة تشغيل التطبيق.",q:"أين يُفضّل وضع منطق القراءة والكتابة للتخزين؟",opts:["داخل Repository أو طبقة بيانات","داخل كل زر بصورة منفصلة","داخل عنوان الصفحة"],a:0,why:"عزل التخزين في طبقة بيانات يسهل الاختبار والتغيير والصيانة."},
+{title:"التعامل مع التحميل والأخطاء والوسائط",desc:"صمم حالات واجهة واضحة عند تحميل البيانات أو فشلها، وتعامل مع الصور والأذونات بحذر.",concept:"لا تفترض أن طلب الشبكة أو اختيار الصورة سينجح دائمًا. اعرض مؤشر انتظار ورسالة خطأ وخيار إعادة المحاولة، واطلب الأذونات عند الحاجة الفعلية فقط.",code:"if (isLoading) {\n  return const Center(\n    child: CircularProgressIndicator(),\n  );\n}\n\nif (errorMessage != null) {\n  return Center(\n    child: Text(errorMessage!),\n  );\n}\n\nreturn LessonsList(lessons: lessons);",task:"أضف زر إعادة المحاولة، واختبر حالة انقطاع الشبكة وإلغاء اختيار صورة.",q:"ما الحالات الأساسية التي ينبغي التفكير فيها عند تحميل قائمة؟",opts:["تحميل ونجاح وفراغ وخطأ","نجاح فقط","صورة فقط"],a:0,why:"هذه الحالات تمنع الشاشة الفارغة وتوضح للمستخدم ما يحدث."},
+{title:"تصميم RTL وإمكانية الوصول والتجاوب",desc:"اضبط اتجاه الواجهة العربية، وراعِ التباين وحجم النص وتسميات العناصر وأحجام الشاشات.",concept:"استخدم Directionality أو إعدادات locale المناسبة، ولا تعتمد على اللون وحده لتوضيح الحالة. اختبر تكبير النص والشاشات الضيقة.",code:"MaterialApp(\n  locale: const Locale('ar'),\n  supportedLocales: const [\n    Locale('ar'),\n    Locale('en'),\n  ],\n  // أضف delegates المناسبة للتوطين\n  home: const HomePage(),\n)",task:"اختبر شاشة عربية على عرض هاتف ضيق مع تكبير حجم الخط، وتأكد أن الأزرار لها تسميات مفهومة.",q:"هل يكفي استخدام اللون وحده لتمييز نجاح العملية؟",opts:["نعم","لا، أضف نصًا أو أيقونة أو وصفًا","استخدم لونًا أكثر سطوعًا فقط"],a:1,why:"إمكانية الوصول تتطلب أكثر من اللون وحده لعرض الحالة."},
+{title:"تنظيم المشروع وفصل المسؤوليات",desc:"نظّم التطبيق إلى ميزات وطبقات للعرض والمنطق والبيانات لتسهيل التطوير والاختبار.",concept:"يمكن تقسيم المشروع حسب الميزات، مع عزل مصادر البيانات والمنطق عن Widgets. لا تبالغ في التعقيد؛ اختر بنية تناسب حجم التطبيق.",code:"lib/\n  features/\n    lessons/\n      data/\n      domain/\n      presentation/\n    progress/\n      data/\n      presentation/\n  shared/\n    widgets/",task:"انقل قراءة الدروس إلى Repository، واترك Widget مسؤولة عن العرض فقط.",q:"ما الفائدة الأساسية من فصل البيانات عن الواجهة؟",opts:["يسهل الاختبار والصيانة وتغيير مصدر البيانات","يزيد حجم الصور","يلغي الحاجة إلى Dart"],a:0,why:"الفصل يقلل الترابط ويسهل اختبار كل طبقة على حدة."},
+{title:"الاختبارات وتحليل الكود",desc:"استخدم flutter analyze وflutter test، واكتب اختبارات منطقية واختبارات Widgets أساسية.",concept:"الاختبار الآلي لا يغني عن تجربة التطبيق على جهاز أو محاكي. اذكر دائمًا ما تم اختباره فعليًا وما لم يتم.",code:"flutter analyze\nflutter test\n\n// مثال اختبار Widget:\ntestWidgets('shows app title', (tester) async {\n  await tester.pumpWidget(const MyApp());\n  expect(find.text('المتعلم الذكي'), findsOneWidget);\n});",task:"اكتب اختبارًا يتحقق من ظهور عنوان التطبيق، واختبارًا لمنطق إكمال درس.",q:"ما الأمر المستخدم لتشغيل اختبارات Flutter؟",opts:["flutter test","flutter doctor --delete","dart remove"],a:0,why:"flutter test يشغّل اختبارات المشروع."},
+{title:"تحسين الأداء وتجهيز الإصدار",desc:"راجع الأداء والأذونات والأسرار والتوقيع، ثم جهّز نسخة تجريبية للمنصة المستهدفة.",concept:"افحص إعادة البناء غير الضرورية وأحجام الصور وعمليات الشبكة. لا تضع مفاتيح سرية أو كلمات مرور في مستودع التطبيق.",code:"flutter analyze\nflutter test\nflutter build appbundle\n\n// راجع إعدادات الإصدار والتوقيع\n// قبل توزيع حزمة Android.",task:"أنشئ قائمة فحص تشمل التحليل والاختبارات والأيقونة والأذونات والتوقيع وتجربة التثبيت.",q:"هل يجب تخزين مفاتيح التوقيع داخل مستودع عام؟",opts:["نعم","لا، تُحفظ بأمان خارج المستودع","تُكتب داخل README"],a:1,why:"مفاتيح التوقيع والأسرار يجب حمايتها وعدم نشرها."},
+{title:"المشروع النهائي: تطبيق متابعة التعلّم",desc:"اجمع مهارات المسار في تطبيق يعرض الدورات والدروس والتقدم، مع تخزين محلي واختبارات.",concept:"قسّم العمل إلى مراحل: نماذج البيانات، القوائم والتفاصيل، حفظ التقدم، حالات الشبكة، RTL، ثم الاختبار والتوثيق. لا تدّعِ اكتمال ميزة لم تُختبر.",code:"// نموذج بيانات أولي للمشروع\nclass Course {\n  final String id;\n  final String title;\n  final List<Lesson> lessons;\n\n  const Course({\n    required this.id,\n    required this.title,\n    required this.lessons,\n  });\n}",task:"سلّم مشروعًا قابلًا للتشغيل، مع صور للشاشات، ونتائج flutter analyze وflutter test، وREADME يشرح خطوات الإعداد والبناء.",q:"ما المخرج الأفضل لإثبات جودة المشروع؟",opts:["قول إن المشروع يعمل دون دليل","مشروع قابل للتشغيل مع نتائج اختبارات موثقة","لقطة للشعار فقط"],a:1,why:"مشروع قابل للتشغيل مع اختبارات موثقة يعطي دليلًا عمليًا على الجودة."}
+];
+const key = "smartLearnerFlutterProgressV1";
+let completed = new Set();
+let current = 0;
+try { completed = new Set(JSON.parse(localStorage.getItem(key) || "[]")); } catch (_) { completed = new Set(); }
+const list = document.getElementById("lessonList");
+const content = document.getElementById("lessonContent");
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, function (ch) {
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+  });
+}
+function save() {
+  try { localStorage.setItem(key, JSON.stringify(Array.from(completed))); } catch (_) {}
+  updateProgress();
+  renderList();
+}
+function updateProgress() {
+  const n = completed.size;
+  const pct = Math.round((n / lessons.length) * 100);
+  document.getElementById("doneCount").textContent = n;
+  document.getElementById("percent").textContent = pct + "%";
+  document.getElementById("progressText").textContent = n + " من " + lessons.length;
+  document.getElementById("progressBar").style.width = pct + "%";
+}
+function renderList() {
+  list.innerHTML = lessons.map(function (lesson, i) {
+    const done = completed.has(i);
+    return '<button class="lesson-btn ' + (i === current ? "active " : "") + (done ? "done" : "") + '" type="button" data-index="' + i + '"><span class="num">' + (done ? "✓" : i + 1) + '</span><span>' + escapeHtml(lesson.title) + '</span></button>';
+  }).join("");
+}
+function renderLesson() {
+  const l = lessons[current];
+  content.innerHTML =
+    '<div class="lesson-kicker">الدرس ' + (current + 1) + ' من ' + lessons.length + '</div>' +
+    '<h2 class="lesson-title">' + escapeHtml(l.title) + '</h2>' +
+    '<p class="lesson-desc">' + escapeHtml(l.desc) + '</p>' +
+    '<h3 class="section-title">الفكرة الأساسية</h3><div class="concept">' + escapeHtml(l.concept) + '</div>' +
+    '<h3 class="section-title">مثال تطبيقي</h3>' +
+    '<div class="codebox"><div class="code-head"><span>Dart / Flutter</span><button class="btn soft" id="copyCode" type="button">نسخ المثال</button></div><pre><code id="codeSample">' + escapeHtml(l.code) + '</code></pre></div>' +
+    '<div class="task"><strong>تحدّيك العملي</strong><div>' + escapeHtml(l.task) + '</div></div>' +
+    '<section class="quiz"><h3 class="section-title" style="margin-top:0">اختبر فهمك</h3><p><strong>' + escapeHtml(l.q) + '</strong></p>' +
+    l.opts.map(function (option, i) {
+      return '<label class="quiz-option"><input type="radio" name="quiz" value="' + i + '"><span>' + escapeHtml(option) + '</span></label>';
+    }).join("") +
+    '<button class="btn blue" id="checkAnswer" type="button">تحقق من الإجابة</button><div class="feedback" id="feedback" role="status"></div></section>' +
+    '<div class="tools"><button class="btn ' + (completed.has(current) ? "soft" : "gold") + '" id="completeLesson" type="button">' + (completed.has(current) ? "إلغاء إكمال الدرس" : "علّم الدرس كمكتمل ✓") + '</button><a class="btn soft" href="https://dartpad.dev/" target="_blank" rel="noopener noreferrer">جرّب في DartPad ↗</a></div>' +
+    '<div class="lesson-nav"><button class="btn soft" id="prevLesson" type="button" ' + (current === 0 ? "disabled" : "") + '>الدرس السابق</button><button class="btn blue" id="nextLesson" type="button" ' + (current === lessons.length - 1 ? "disabled" : "") + '>الدرس التالي ←</button></div>';
+  document.getElementById("copyCode").addEventListener("click", async function () {
+    try {
+      await navigator.clipboard.writeText(l.code);
+      this.textContent = "تم النسخ ✓";
+    } catch (_) {
+      const area = document.createElement("textarea");
+      area.value = l.code;
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand("copy"); this.textContent = "تم النسخ ✓"; }
+      catch (_) { this.textContent = "انسخ يدويًا"; }
+      area.remove();
+    }
+  });
+  document.getElementById("checkAnswer").addEventListener("click", function () {
+    const selected = content.querySelector('input[name="quiz"]:checked');
+    const box = document.getElementById("feedback");
+    box.className = "feedback show " + (selected && Number(selected.value) === l.a ? "good" : "bad");
+    box.textContent = selected && Number(selected.value) === l.a ? "إجابة صحيحة. " + l.why : "ليست الإجابة الصحيحة بعد. " + l.why;
+  });
+  document.getElementById("completeLesson").addEventListener("click", function () {
+    if (completed.has(current)) completed.delete(current); else completed.add(current);
+    save();
+    renderLesson();
+  });
+  document.getElementById("prevLesson").addEventListener("click", function () { if (current > 0) goTo(current - 1); });
+  document.getElementById("nextLesson").addEventListener("click", function () { if (current < lessons.length - 1) goTo(current + 1); });
+}
+function goTo(index) {
+  current = index;
+  renderList();
+  renderLesson();
+  if (window.matchMedia("(max-width: 850px)").matches) {
+    content.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
+list.addEventListener("click", function (event) {
+  const button = event.target.closest("button[data-index]");
+  if (button) goTo(Number(button.dataset.index));
+});
+document.getElementById("resetProgress").addEventListener("click", function () {
+  if (!window.confirm("هل تريد إعادة ضبط تقدمك في مسار Flutter؟")) return;
+  completed.clear();
+  save();
+  renderLesson();
+});
+document.getElementById("toggleLessons").addEventListener("click", function () {
+  list.classList.toggle("collapsed");
+});
+document.getElementById("totalLessons").textContent = lessons.length;
+updateProgress();
+renderList();
+renderLesson();
+</script>
+</body>
+</html>
