@@ -66,7 +66,10 @@ class SQLLabTests(unittest.TestCase):
         self.assertIn("https://motaalemsmart.wordpress.com/learn-programming/", html)
         self.assertIn("initSqlJs", html)
         self.assertIn("function runSQL()", html)
-        self.assertIn("localStorage", html)
+        self.assertIn("loadProgress()", html)
+        self.assertIn("function saveProgress()", html)
+        self.assertIn("function clearProgress()", html)
+        self.assertIn("catch{return new Set();}", html)
 
     def test_actual_page_examples_execute_in_order(self):
         queries = lesson_queries_from_page()
