@@ -1,1 +1,25 @@
+name: Validate cybersecurity lab
 
+on:
+  push:
+    branches:
+      - feature/cybersecurity-for-developers-lab
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "cybersecurity-lab/**"
+      - ".github/workflows/main.yml"
+
+jobs:
+  validate-cybersecurity-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run cybersecurity lab checks
+        run: python -m unittest discover -s cybersecurity-lab/tests -v
