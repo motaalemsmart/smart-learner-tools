@@ -70,6 +70,8 @@ class SQLLabTests(unittest.TestCase):
         self.assertIn("function saveProgress()", html)
         self.assertIn("function clearProgress()", html)
         self.assertIn("catch{return new Set();}", html)
+        self.assertIn("done.add(current);saveProgress();", html)
+        self.assertIn("answers={};clearProgress();", html)
 
     def test_actual_page_examples_execute_in_order(self):
         queries = lesson_queries_from_page()
