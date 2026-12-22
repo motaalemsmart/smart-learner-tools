@@ -1,1 +1,25 @@
+name: Validate SQL learning lab
 
+on:
+  push:
+    branches:
+      - feature/sql-interactive-lab
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "sql-course/**"
+      - ".github/workflows/main.yml"
+
+jobs:
+  validate-sql-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run SQL lesson and page checks
+        run: python -m unittest discover -s sql-course/tests -v
