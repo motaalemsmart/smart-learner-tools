@@ -21,6 +21,13 @@ class SoftwareTestingLabTests(unittest.TestCase):
         for tool_id in ("addCase", "makeBug", "checkBounds", "runTests"):
             self.assertIn(f'id="{tool_id}"', SOURCE)
 
+    def test_input_validation_and_safe_local_execution(self):
+        self.assertIn("!!priceRaw&&!!discountRaw", SOURCE)
+        self.assertIn("!minRaw||!maxRaw", SOURCE)
+        self.assertIn("Array.isArray(parsed)", SOURCE)
+        self.assertNotIn("eval(", SOURCE)
+        self.assertNotIn("fetch(", SOURCE)
+
     def test_local_progress_and_back_link(self):
         self.assertIn("localStorage.setItem('qa-lab-done'", SOURCE)
         self.assertIn("https://motaalemsmart.wordpress.com/learn-programming/", SOURCE)
