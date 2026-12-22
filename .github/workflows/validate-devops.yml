@@ -1,0 +1,25 @@
+name: Validate DevOps deployment lab
+
+on:
+  push:
+    branches:
+      - feature/devops-deployment-lab
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "devops-deployment-lab/**"
+      - ".github/workflows/validate-devops.yml"
+
+jobs:
+  validate-devops-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run DevOps lab checks
+        run: python -m unittest discover -s devops-deployment-lab/tests -v
