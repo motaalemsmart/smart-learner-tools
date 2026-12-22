@@ -16,7 +16,7 @@ class CloudComputingLabTests(unittest.TestCase):
         block = HTML.split("const lessons=[", 1)[1].split("\n];", 1)[0]
         self.assertEqual(len(re.findall(r'\{t:', block)), 20)
         for field in ["d:", "p:", "x:", "q:", "o:", "a:", "e:"]:
-            self.assertEqual(len(re.findall(r'\\b' + re.escape(field), block)), 20)
+            self.assertEqual(len(re.findall(r'\b' + re.escape(field), block)), 20)
         self.assertIn("20 درسًا", HTML)
 
     def test_four_interactive_tools_exist(self):
