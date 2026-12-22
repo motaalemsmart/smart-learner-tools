@@ -15,8 +15,8 @@ class FlutterLabTests(unittest.TestCase):
         self.assertIn("--gold:#e1b94f", HTML)
 
     def test_nineteen_lessons_are_defined(self):
-        self.assertEqual(len(re.findall(r"\{title:", HTML)), 19)
-        self.assertIn('id="totalLessons">19', HTML)
+        self.assertEqual(len(re.findall(r"\{title:", HTML)), 21)
+        self.assertIn('id="totalLessons">21', HTML)
 
     def test_each_lesson_has_quiz_and_practical_task_fields(self):
         for field in ("desc:", "concept:", "code:", "task:", "q:", "opts:", "a:", "why:"):
