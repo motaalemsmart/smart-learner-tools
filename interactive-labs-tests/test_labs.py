@@ -61,7 +61,7 @@ class InteractiveLabsTests(unittest.TestCase):
         for name, path in LABS.items():
             with self.subTest(lab=name):
                 src = path.read_text(encoding="utf-8")
-                scripts = re.findall(r"<script>([\s\S]*?)</script>", src, re.I)
+                scripts = re.findall(r"<script>(.*?)</script>", src, re.I | re.S)
                 self.assertTrue(scripts)
                 with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as handle:
                     handle.write(scripts[-1])
