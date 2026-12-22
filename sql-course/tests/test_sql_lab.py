@@ -126,7 +126,7 @@ class SQLLabTests(unittest.TestCase):
 
     def test_page_has_19_steps_and_back_link(self):
         html = HTML_PATH.read_text(encoding="utf-8")
-        self.assertEqual(len(re.findall(r'\\{title:"', html)), 19)
+        self.assertEqual(len(re.findall(r'\{title:"', html)), 19)
         self.assertIn("https://motaalemsmart.wordpress.com/learn-programming/", html)
         self.assertIn("initSqlJs", html)
         self.assertIn("function runSQL()", html)
