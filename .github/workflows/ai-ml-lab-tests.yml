@@ -5,6 +5,8 @@ on:
       - "ai-machine-learning-course/**"
       - "tests/test_ai_ml_lab.py"
       - "game-development-course/**"
+      - "cloud-computing-course/**"
+      - "tests/test_cloud_computing_lab.py"
       - "tests/test_game_dev_lab.py"
       - ".github/workflows/ai-ml-lab-tests.yml"
   workflow_dispatch:
@@ -20,3 +22,5 @@ jobs:
         run: python -m unittest tests/test_ai_ml_lab.py -v
       - name: Run Game Development lab tests
         run: python -m unittest tests/test_game_dev_lab.py -v
+      - name: Run Cloud Computing lab tests
+        run: python -m unittest tests/test_cloud_computing_lab.py -v
