@@ -1,9 +1,11 @@
-name: AI and Machine Learning lab tests
+name: Interactive learning labs tests
 on:
   pull_request:
     paths:
       - "ai-machine-learning-course/**"
       - "tests/test_ai_ml_lab.py"
+      - "game-development-course/**"
+      - "tests/test_game_dev_lab.py"
       - ".github/workflows/ai-ml-lab-tests.yml"
   workflow_dispatch:
 jobs:
@@ -14,5 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run structural tests
+      - name: Run AI and Machine Learning lab tests
         run: python -m unittest tests/test_ai_ml_lab.py -v
+      - name: Run Game Development lab tests
+        run: python -m unittest tests/test_game_dev_lab.py -v
