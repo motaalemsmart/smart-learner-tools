@@ -1,1 +1,25 @@
+name: Validate PHP interactive lab
 
+on:
+  push:
+    branches:
+      - feature/php-interactive-lab
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "php-course/**"
+      - ".github/workflows/main.yml"
+
+jobs:
+  validate-php-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run PHP lab structure checks
+        run: python -m unittest discover -s php-course/tests -v
