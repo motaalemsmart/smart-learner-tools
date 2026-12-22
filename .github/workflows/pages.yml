@@ -1,9 +1,10 @@
-name: Deploy smart prompts library to GitHub Pages
+name: Deploy smart learner tools to GitHub Pages
 on:
   push:
     branches: [main]
     paths:
       - 'smart-prompts-library.html'
+      - 'sql-course/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
