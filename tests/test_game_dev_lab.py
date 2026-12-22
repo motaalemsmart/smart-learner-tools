@@ -45,4 +45,3 @@ class GameDevelopmentLabTests(unittest.TestCase):
         self.assertIn('aria-live="polite"', HTML)
         self.assertIn("@media(max-width:850px)", HTML)
 
-if __(html) {}
