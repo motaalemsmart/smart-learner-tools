@@ -2,9 +2,11 @@
 
 مختبر عربي دفاعي وتوعوي مكمل لمسارات أكاديمية البرمجة.
 
-- الفرع: `feature/cybersecurity-for-developers-lab`
-- مسار المشروع: `cybersecurity-lab/`
+## الروابط
+- GitHub Pages: https://motaalemsmart.github.io/smart-learner-tools/cybersecurity-lab/
+- الدورة النظرية: https://motaalemsmart.wordpress.com/courses/cybersecurity-fundamentals-for-developers/
 - الأكاديمية: https://motaalemsmart.wordpress.com/learn-programming/
+- ملفات المختبر: https://github.com/motaalemsmart/smart-learner-tools/tree/main/cybersecurity-lab
 - مرجع OWASP Top 10: https://owasp.org/www-project-top-ten/
 
 ## المحتوى
@@ -19,5 +21,5 @@
 ## السلامة والحدود
 كل التدريبات دفاعية ومحلية ولا تتضمن استغلال أهداف أو فحص أنظمة خارجية. لا ترسل الأدوات البيانات إلى خادم. يُحفظ تقدم الدروس في localStorage. الأدوات تعليمية ولا تمثل تدقيقًا أمنيًا أو ضمانًا للحماية.
 
-## الحالة
-مسودة على فرع مستقل. لا تربط بالأكاديمية العامة قبل مراجعة التشغيل والتصميم يدويًا في متصفح فعلي.
+## الدمج والتحقق
+تم دمج المختبر في الفرع الرئيسي `main`. اجتاز سير GitHub Actions خمسة فحوص بنيوية. تظل تجربة الأدوات في متصفح فعلي خطوة منفصلة عن الاختبارات الآلية.
