@@ -1,4 +1,5 @@
 name: Deploy smart learner tools to GitHub Pages
+# Publish all standalone interactive learning labs from the repository root.
 on:
   push:
     branches: [main]
