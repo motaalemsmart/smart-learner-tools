@@ -1,1 +1,25 @@
+name: Validate software testing lab
 
+on:
+  push:
+    branches:
+      - feature/software-testing-lab
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "software-testing-lab/**"
+      - ".github/workflows/main.yml"
+
+jobs:
+  validate-qa-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run QA lab checks
+        run: python -m unittest discover -s software-testing-lab/tests -v
