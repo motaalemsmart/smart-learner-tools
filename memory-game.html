@@ -36,4 +36,5 @@ function start(){clearInterval(timer);deck=[...symbols,...symbols].sort(()=>Math
 deck.forEach((s,i)=>{const b=document.createElement('button');b.className='tile';b.textContent='؟';b.setAttribute('aria-label','بطاقة مخفية');b.onclick=()=>flip(i,b);$('grid').appendChild(b);});}
 function flip(i,b){if(lock||b.classList.contains('open')||b.classList.contains('done'))return;if(!started){started=true;timer=setInterval(()=>{$('time').textContent=++seconds;},1000);}b.classList.add('open');b.textContent=deck[i];b.setAttribute('aria-label',deck[i]);if(!first){first={i,b};return;}moves++;$('moves').textContent=moves;if(deck[first.i]===deck[i]){first.b.classList.remove('open');b.classList.remove('open');first.b.classList.add('done');b.classList.add('done');matched++;$('pairs').textContent=matched+' / 8';first=null;if(matched===8){clearInterval(timer);$('message').textContent=`أحسنت! أكملت اللعبة في ${seconds} ثانية وبـ ${moves} محاولة 🎉`;}}else{lock=true;const old=first;first=null;setTimeout(()=>{old.b.classList.remove('open');b.classList.remove('open');old.b.textContent='؟';b.textContent='؟';old.b.setAttribute('aria-label','بطاقة مخفية');b.setAttribute('aria-label','بطاقة مخفية');lock=false;},800);}}
 start();
-</script></body></html>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
+</body></html>
