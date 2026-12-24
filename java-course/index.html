@@ -41,4 +41,5 @@ $("completeBtn").addEventListener('click',()=>{if(completed.has(current))complet
 $("prevBtn").addEventListener('click',()=>{if(current>0){current--;renderLesson();}});$("nextBtn").addEventListener('click',()=>{if(current<lessons.length-1){current++;renderLesson();}});
 $("copyBtn").addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lessons[current][3]);$("copyBtn").textContent='تم النسخ ✓';}catch(e){$("copyBtn").textContent='انسخ المثال يدويًا';}});
 renderLesson();
-</script></body></html>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
+</body></html>
