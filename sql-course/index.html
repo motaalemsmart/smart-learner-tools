@@ -76,4 +76,5 @@ $('run').onclick=runSQL;$('restore').onclick=()=>{$('editor').value=lessons[curr
 show(0);
 (async()=>{try{if(typeof initSqlJs!=='function')throw new Error('تعذر تحميل مكتبة SQL.js من المصدر');SQL=await initSqlJs({locateFile:file=>'https://sql.js.org/dist/'+file});seedDatabase();status('محرك SQLite جاهز. اكتب الاستعلام واضغط تشغيل.','ready');runSQL();}catch(error){status('تعذر تحميل محرك SQL: '+error.message,'error');$('output').classList.add('error');$('output').textContent='تعذر تشغيل المختبر. تحقق من اتصال الإنترنت أو حظر ملفات WebAssembly، ثم أعد تحميل الصفحة.';}})();
 </script>
+<script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
 </body></html>
