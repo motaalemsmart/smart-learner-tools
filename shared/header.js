@@ -16,6 +16,13 @@
    const holder=document.createElement('div');
    holder.innerHTML=HEADER_HTML;
    root.append(...holder.childNodes);
+   // Remove legacy site mastheads while preserving page-specific hero/title headers.
+   document.querySelectorAll('body > header').forEach(oldHeader=>{
+    if(oldHeader.classList.contains('hero'))return;
+    if(!oldHeader.querySelector('nav'))return;
+    oldHeader.querySelectorAll('nav,.brand,.main-links,.links,.header-side').forEach(node=>node.remove());
+    if(!oldHeader.querySelector('h1'))oldHeader.remove();
+   });
    const header=root.querySelector('#siteHeader');
    const toggle=root.querySelector('#mobileToggle');
    if(toggle)toggle.addEventListener('click',()=>{
@@ -32,4 +39,13 @@
    });
   }
  });
+ // Mount the shared navigation automatically on pages that load this file.
+ const mountSharedHeader=()=>{
+  if(!document.querySelector('motaalem-global-header')){
+   const shared=document.createElement('motaalem-global-header');
+   document.body.insertBefore(shared,document.body.firstChild);
+  }
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountSharedHeader,{once:true});
+ else mountSharedHeader();
 })();
