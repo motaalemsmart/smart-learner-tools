@@ -29,6 +29,9 @@ const check = async (name, fn) => {
     await page.goto("http://127.0.0.1:4173" + route, { waitUntil: "domcontentloaded" });
     assert.ok(await page.locator("h1").count(), name + ": missing heading");
     await fn(page);
+    await page.setViewportSize({ width: 360, height: 800 });
+    const hasHorizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+    assert.equal(hasHorizontalOverflow, false, name + ": horizontal overflow at 360px mobile width");
     assert.deepEqual(pageErrors, [], name + ": browser errors: " + pageErrors.join("; "));
     console.log("PASS " + name);
   } catch (error) {
