@@ -81,4 +81,5 @@ function addTask(){let n=document.getElementById('taskName').value.trim(),d=docu
 function renderTasks(){let el=document.getElementById('tasks');el.innerHTML='';taskList.forEach((t,i)=>{let div=document.createElement('div');div.className='task'+(t.done?' done':'');let cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.style.width='auto';cb.onchange=()=>{taskList[i].done=cb.checked;saveTasks()};let span=document.createElement('span');span.textContent=t.d+' — '+t.n;let del=document.createElement('button');del.textContent='حذف';del.className='action';del.onclick=()=>{taskList.splice(i,1);saveTasks()};div.append(cb,span,del);el.append(div)})}
 updateUnits();renderTasks();
 </script>
+<script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
 </body></html>
