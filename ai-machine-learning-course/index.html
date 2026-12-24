@@ -79,4 +79,5 @@ $("matrixBtn").addEventListener("click",()=>{const v=["tp","fp","fn","tn"].map(i
 $("predictBtn").addEventListener("click",()=>{const x=Number($("predictX").value);if(!Number.isFinite(x)){$("predictResult").textContent="أدخل قيمة رقمية لـ X.";return}const xs=[1,2,3,4],ys=[3,5,7,9],mx=xs.reduce((a,b)=>a+b,0)/4,my=ys.reduce((a,b)=>a+b,0)/4,slope=xs.reduce((s,v,i)=>s+(v-mx)*(ys[i]-my),0)/xs.reduce((s,v)=>s+(v-mx)**2,0),intercept=my-slope*mx;$("predictResult").textContent="المعادلة التقريبية: y = "+slope.toFixed(2)+"x + "+intercept.toFixed(2)+" · التنبؤ = "+(slope*x+intercept).toFixed(2)});
 render();
 </script>
+<script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
 </body></html>
