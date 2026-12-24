@@ -21,4 +21,5 @@ $("checkQuiz").addEventListener("click",()=>{const r=document.querySelector('inp
 $("completeBtn").addEventListener("click",()=>{done.has(current)?done.delete(current):done.add(current);save();progress();});$("prevBtn").addEventListener("click",()=>show(current-1));$("nextBtn").addEventListener("click",()=>show(current+1));
 $("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(lessons[current].code);$("copyBtn").textContent="تم النسخ ✓";}catch(_){$("copyBtn").textContent="تعذر النسخ تلقائيًا";}setTimeout(()=>$("copyBtn").textContent="نسخ المثال",1600);});
 buildNav();show(0);
-</script></body></html>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
+</body></html>
