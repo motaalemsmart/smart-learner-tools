@@ -61,4 +61,5 @@ $('rollback').onclick=()=>{version='v1.0';deployStep=0;renderDeploy();$('deployO
 $('resetDeploy').onclick=()=>{version='v1.0';deployStep=0;renderDeploy();$('deployOutput').textContent='الإصدار الحالي: v1.0 — جاهز لبدء محاكاة إصدار v1.1.';};
 $('checkHealth').onclick=()=>{const state=$('healthState').value;const messages={'200':'الخدمة سليمة: يمكن إبقاؤها ضمن مجموعة الخدمات الجاهزة.','503':'الخدمة غير متاحة: أوقف توجيه المرور إليها حتى تتعافى.','timeout':'لم تصل استجابة ضمن المهلة: راجع الاعتماديات وزمن الاستجابة.','degraded':'الخدمة تستجيب ببطء: راقب المقاييس وحدد ما إذا كان يلزم خفض الحمل.'};$('healthOutput').textContent=messages[state]+'\nهذا سيناريو محاكاة محلي وليس فحصًا لخدمة حقيقية.';};
 show(0);renderDeploy();
-</script></body></html>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
+</body></html>
