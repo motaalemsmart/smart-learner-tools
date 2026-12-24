@@ -58,4 +58,5 @@ $('copyBug').onclick=async()=>{try{await navigator.clipboard.writeText($('bugOut
 $('checkBounds').onclick=()=>{const minRaw=$('minValue').value.trim(),maxRaw=$('maxValue').value.trim(),min=Number(minRaw),max=Number(maxRaw);if(!minRaw||!maxRaw||!Number.isFinite(min)||!Number.isFinite(max)||min>max){$('boundsOutput').textContent='أدخل نطاقًا صحيحًا.';return;}const vals=[min-1,min,min+1,max-1,max,max+1];$('boundsOutput').textContent='القيم المقترحة: '+[...new Set(vals)].join('، ')+'\nالقيم المقبولة حسب النطاق: '+vals.filter(v=>v>=min&&v<=max).join('، ');};
 $('runTests').onclick=()=>{const priceRaw=$('price').value.trim(),discountRaw=$('discount').value.trim(),price=Number(priceRaw),discount=Number(discountRaw),valid=!!priceRaw&&!!discountRaw&&Number.isFinite(price)&&Number.isFinite(discount)&&price>=0&&discount>=0&&discount<=100;const total=valid?price*(1-discount/100):NaN;const results=[['المدخلات ضمن النطاق',valid],['الناتج غير سالب',valid&&total>=0],['الخصم 100% يجعل الناتج صفرًا',valid&&(discount!==100||total===0)]];$('testOutput').innerHTML=results.map(r=>'<div class="'+(r[1]?'test-pass':'test-fail')+'">'+(r[1]?'✓ نجح: ':'✕ فشل: ')+r[0]+'</div>').join('');};
 show(0);renderCases();
-</script></body></html>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
+</body></html>
