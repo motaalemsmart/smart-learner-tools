@@ -31,5 +31,5 @@ async function copy(id){try{await navigator.clipboard.writeText($(id).value);$("
 $("copyHtml").addEventListener('click',()=>copy('htmlCode'));$("copyCss").addEventListener('click',()=>copy('cssCode'));
 $("checkBtn").addEventListener('click',()=>{const selected=document.querySelector('input[name="answer"]:checked');if(!selected){$("feedback").textContent='اختر إجابة أولًا.';$("feedback").className='feedback bad';return}const q=lessons[current],ok=Number(selected.value)===q.a;$("feedback").textContent=(ok?'إجابة صحيحة! تم تسجيل إتمام الدرس. ':'ليست الإجابة الصحيحة. ')+q.e;$("feedback").className='feedback '+(ok?'good':'bad');if(ok){completed.add(current);saveProgress();renderList()}});
 renderLesson();
-</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=43dc9e42" defer></script>
 </body></html>
