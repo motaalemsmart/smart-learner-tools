@@ -40,4 +40,5 @@ function check(){if(answered)return;let val=$('answer').value.trim().replace(/\s
 function showHint(){if(answered||extra)return;extra=true;const word=order[pos][0];$('message').textContent='تبدأ الكلمة بحرف: '+[...word][0];}
 function next(){if(pos<9){pos++;render()}else{$('letters').innerHTML='🏆';$('hint').textContent='انتهى التحدي';$('answer').hidden=true;$('check').hidden=true;$('next').hidden=true;$('message').style.color='';$('message').textContent=`نتيجتك: ${score} من 10. ${score>=8?'ممتاز!':score>=5?'أداء جيد، واصل التدريب!':'لا بأس، حاول مرة أخرى!'}`;let b=document.createElement('button');b.className='gold';b.textContent='العب من جديد';b.onclick=()=>{$('answer').hidden=false;start()};$('letters').appendChild(b);}}
 $('answer').addEventListener('keydown',e=>{if(e.key==='Enter')check()});start();
-</script></body></html>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
+</body></html>
