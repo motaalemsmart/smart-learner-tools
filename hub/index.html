@@ -153,4 +153,5 @@ footer{text-align:center;padding:24px 15px 30px;color:var(--muted);font-size:13p
 <script>
 (()=>{const input=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],buttons=[...document.querySelectorAll('.filter')],count=document.getElementById('count'),empty=document.getElementById('empty');let active='all';function update(){const q=input.value.trim().toLocaleLowerCase();let n=0;cards.forEach(c=>{const ok=(active==='all'||c.dataset.cat===active)&&(!q||(c.dataset.search+' '+c.innerText).toLocaleLowerCase().includes(q));c.hidden=!ok;if(ok)n++});count.textContent=n.toLocaleString('ar-EG')+' عنصر';empty.style.display=n?'none':'block'}input.addEventListener('input',update);buttons.forEach(b=>b.addEventListener('click',()=>{active=b.dataset.filter;buttons.forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on))});update()}));update()})();
 </script>
+<script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
 </body></html>
