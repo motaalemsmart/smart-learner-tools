@@ -53,4 +53,5 @@ function showQuestion(){answered=false;let q=questions[index];$('number').textCo
 function choose(value,btn){if(answered)return;answered=true;let q=questions[index];document.querySelectorAll('.answer').forEach(b=>{b.disabled=true;if(Number(b.textContent)===q.answer)b.classList.add('correct')});if(value===q.answer){score+=10;right++;$('message').textContent='إجابة صحيحة! +10 نقاط 🎉';$('message').style.color='#176b35';}else{btn.classList.add('wrong');$('message').textContent='ليست صحيحة. الإجابة الصحيحة هي '+q.answer;$('message').style.color='#a52c22'}$('score').textContent=score;$('right').textContent=right;$('next').hidden=false;$('next').textContent=index===9?'عرض النتيجة':'السؤال التالي'}
 function nextQuestion(){if(index<9){index++;showQuestion()}else{finish()}}
 function finish(){playing=false;$('question').textContent='🏆 انتهى التحدي!';$('answers').innerHTML='';$('number').textContent='10 / 10';$('message').style.color='';$('message').textContent=`نتيجتك ${score} من 100 — أجبت عن ${right} أسئلة إجابة صحيحة. ${right>=8?'ممتاز، بطل الحساب الذهني!':right>=5?'أداء جيد، واصل التدريب!':'استمر في المحاولة وستتحسن!'}`;$('next').hidden=true;$('start').hidden=false;$('start').textContent='العب مرة أخرى'}
-</script></body></html>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
+</body></html>
