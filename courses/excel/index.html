@@ -89,4 +89,5 @@ function makeChart(){state._chart=true;let vals=[];for(let r=2;r<=8;r++){let nam
 function addTools(){let bar=document.querySelector(".toolbar");let a=document.createElement("button");a.className="secondary";a.textContent="تنسيق عنوان";a.onclick=formatHeader;let b=document.createElement("button");b.className="secondary";b.textContent="ترتيب المبيعات";b.onclick=sortSales;let c=document.createElement("button");c.className="secondary";c.textContent="تصفية";c.onclick=filterRows;let d=document.createElement("button");d.className="secondary";d.textContent="إنشاء رسم";d.onclick=makeChart;bar.append(a,b,c,d)}
 renderList();addTools();renderProgress();loadLesson(0);
 </script>
+<script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
 </body></html>
