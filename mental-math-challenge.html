@@ -34,7 +34,7 @@ button:focus-visible{outline:3px solid #e4b84d;outline-offset:3px}
 <div id="answers" class="answers"></div>
 <div id="message" aria-live="polite">اختر مستوى الصعوبة ثم ابدأ اللعب.</div>
 <div class="actions"><button class="primary" id="start" onclick="startGame()">ابدأ التحدي</button><button class="primary" id="next" onclick="nextQuestion()" hidden>السؤال التالي</button></div>
-</section></main><footer>ألعاب المتعلم الذكي · تعلّم واستمتع</footer>
+</section></main><footer>ألعاب المتعلم الذكي · تعلّم واستمتع<nav style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px"><a style="color:#123b66;font-weight:bold;text-decoration:none;background:#fff;padding:8px 13px;border-radius:20px" href="https://motaalemsmart.wordpress.com/">⌂ العودة إلى الصفحة الرئيسية</a><a style="color:#fff;font-weight:bold;text-decoration:none;background:#123b66;padding:8px 13px;border-radius:20px" href="https://motaalemsmart.github.io/smart-learner-tools/hub/">← العودة إلى كل أدواتك الذكية</a></nav></footer>
 <script>
 const $=id=>document.getElementById(id);
 let level='easy',questions=[],index=0,score=0,right=0,answered=false,playing=false;
