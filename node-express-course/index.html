@@ -68,4 +68,5 @@ if(e.target.id==='sendApi'){const method=document.getElementById('apiMethod').va
 document.getElementById('prevBtn').onclick=()=>show(Math.max(0,current-1));document.getElementById('nextBtn').onclick=()=>{if(current<lessons.length-1){if(!done.includes(current)){done.push(current);localStorage.setItem('nodeExpressDone',JSON.stringify(done))}show(current+1)}else{if(!done.includes(current)){done.push(current);localStorage.setItem('nodeExpressDone',JSON.stringify(done))}renderList();content.innerHTML='<h2>أحسنت! وصلت إلى نهاية المسار</h2><p>أنهيت دروس Node.js وExpress. الخطوة التالية هي تنفيذ API حقيقي على جهازك وربطه بقاعدة بيانات.</p><a class="back" style="background:var(--blue)" href="https://motaalemsmart.wordpress.com/learn-programming/">← العودة إلى جميع مسارات البرمجة</a>';document.getElementById('prevBtn').disabled=false;document.getElementById('nextBtn').disabled=true}};
 document.getElementById('resetProgress').onclick=()=>{if(confirm('هل تريد إعادة ضبط تقدمك في هذا المسار؟')){done=[];localStorage.removeItem('nodeExpressDone');show(0)}};
 show(0);
-</script></body></html>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
+</body></html>
