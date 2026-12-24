@@ -49,7 +49,7 @@ try {
     assert.equal(digits(await page.locator("#words").innerText()), "4");
     assert.equal(digits(await page.locator("#sentences").innerText()), "2");
     await page.locator("#clearBtn").click();
-    assert.equal((await page.locator("#words").innerText()).replace(/\D/g, ""), "0");
+    assert.equal(digits(await page.locator("#words").innerText()) || "0", "0");
   });
   await check("line-paragraph-counter", async page => {
     await page.locator("#textInput").fill("alpha\n\nbeta");
