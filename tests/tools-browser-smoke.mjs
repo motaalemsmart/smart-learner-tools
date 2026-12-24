@@ -25,7 +25,8 @@ const check = async (name, fn) => {
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
   try {
-    await page.goto("http://127.0.0.1:4173/tools/" + name + "/index.html", { waitUntil: "domcontentloaded" });
+    const route = name === "tools-hub" ? "/tools/index.html" : "/tools/" + name + "/index.html";
+    await page.goto("http://127.0.0.1:4173" + route, { waitUntil: "domcontentloaded" });
     assert.ok(await page.locator("h1").count(), name + ": missing heading");
     await fn(page);
     assert.deepEqual(pageErrors, [], name + ": browser errors: " + pageErrors.join("; "));
@@ -142,7 +143,6 @@ try {
   });
 
   await check("tools-hub", async page => {
-    await page.goto("http://127.0.0.1:4173/tools/index.html", { waitUntil: "domcontentloaded" });
     assert.equal(await page.locator("#toolGrid .tool-card").count(), 15);
     await page.locator("#toolSearch").fill("ضغط الصور");
     assert.equal(await page.locator("#toolGrid .tool-card:visible").count(), 1);
