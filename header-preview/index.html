@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f70">
+<title>معاينة الهيدر الموحد | المتعلم الذكي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#123f70;--blue:#1d5b96;--gold:#d9ad4b;--ink:#18324d;--muted:#65778b;--line:#e7edf4;--surface:#fff;--page:#f4f7fb;--shadow:0 14px 36px rgba(18,63,112,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font-family:"Cairo",Tahoma,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(18,63,112,.06)}
+.header-inner{max-width:1240px;margin:auto;min-height:78px;padding:9px 22px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0;min-width:190px}
+.brand-mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,var(--navy),var(--blue));display:grid;place-items:center;color:#fff;font-size:26px;font-weight:900;border:2px solid var(--gold);box-shadow:0 5px 14px #123f7026}
+.brand-name{font-size:19px;font-weight:900;color:var(--navy);white-space:nowrap;line-height:1.25}
+.brand-tag{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.1px}
+.main-nav{display:flex;align-items:center;gap:4px;margin-inline-start:auto}
+.nav-link,.nav-trigger{font:inherit;font-size:13px;font-weight:700;color:#29435e;background:transparent;border:0;border-radius:10px;padding:10px 11px;display:flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;transition:.2s}
+.nav-link:hover,.nav-trigger:hover,.nav-link:focus-visible,.nav-trigger:focus-visible{background:#edf4fb;color:var(--navy);outline:none}
+.nav-item{position:relative}
+.chevron{width:7px;height:7px;border-left:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(-45deg);margin-top:-4px;transition:transform .2s}
+.nav-item[open]>.nav-trigger .chevron{transform:rotate(135deg);margin-top:4px}
+.dropdown{position:absolute;top:calc(100% + 9px);right:0;min-width:235px;padding:9px;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);display:grid;gap:3px;z-index:70}
+.dropdown a{font-size:13px;font-weight:600;padding:9px 12px;border-radius:9px;color:#314a64}
+.dropdown a:hover,.dropdown a:focus-visible{background:#f0f5fa;color:var(--navy);outline:none}
+.dropdown-label{font-size:10px;color:#9a7a32;font-weight:800;padding:7px 12px 2px}
+.nav-item:not([open])>.dropdown{display:none}
+.header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.search-link{width:39px;height:39px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;color:var(--navy);font-size:19px}
+.search-link:hover{background:#edf4fb}
+.mobile-toggle{display:none;border:1px solid var(--line);background:white;color:var(--navy);border-radius:11px;width:43px;height:43px;font-size:23px;cursor:pointer}
+.mobile-panel{display:none}
+.demo-wrap{max-width:1120px;margin:42px auto;padding:0 20px}
+.preview-note{background:#fff;border:1px solid var(--line);border-right:4px solid var(--gold);border-radius:14px;padding:15px 19px;color:#52677e;font-size:13px;margin-bottom:24px}
+.hero{background:linear-gradient(125deg,#103a68,#1c5b93);color:white;border-radius:24px;padding:clamp(28px,6vw,62px);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;width:320px;height:320px;left:-95px;top:-180px}
+.hero:after{width:220px;height:220px;left:80px;top:auto;bottom:-160px}
+.eyebrow{color:#f0d38b;font-size:12px;font-weight:800;letter-spacing:.3px}
+.hero h1{font-size:clamp(27px,4.5vw,43px);line-height:1.35;margin:8px 0 12px;font-weight:900;max-width:700px}
+.hero p{color:#e0eaf5;max-width:680px;margin:0;font-size:15px}
+.demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.demo-card{background:white;border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 6px 20px rgba(20,55,90,.04)}
+.demo-card .symbol{width:42px;height:42px;border-radius:13px;background:#eef4fa;color:var(--navy);display:grid;place-items:center;font-size:20px;margin-bottom:10px}
+.demo-card h2{font-size:16px;margin:0 0 5px;color:var(--navy)}
+.demo-card p{font-size:12px;color:var(--muted);margin:0}
+.test-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.test-links a{background:white;border:1px solid var(--line);padding:9px 14px;border-radius:10px;font-size:12px;font-weight:700;color:var(--navy)}
+.test-links a:hover{border-color:var(--gold);background:#fffaf0}
+footer{text-align:center;padding:30px 15px;color:#738398;font-size:12px}
+@media(max-width:1080px){.header-inner{gap:12px;padding-inline:16px}.brand{min-width:auto}.nav-link,.nav-trigger{font-size:12px;padding:9px 8px}.brand-name{font-size:17px}}
+@media(max-width:850px){
+ .header-inner{min-height:70px;justify-content:space-between}
+ .brand-mark{width:43px;height:43px}.brand-name{font-size:17px}
+ .mobile-toggle{display:block}.header-actions{margin-inline-start:auto}
+ .main-nav{display:none}
+ .mobile-panel{padding:8px 16px 16px;border-top:1px solid var(--line);background:#fff}
+ .site-header.mobile-open .mobile-panel{display:block}
+ .mobile-nav{display:grid;gap:4px;max-width:760px;margin:auto}
+ .mobile-nav>.nav-link,.mobile-nav>.nav-item>.nav-trigger{width:100%;justify-content:space-between;padding:11px 13px;background:#f7f9fc}
+ .mobile-nav .nav-item{width:100%}
+ .mobile-nav .dropdown{position:static;box-shadow:none;border:0;border-right:2px solid #e6c46e;border-radius:0 0 10px 10px;margin:3px 10px 7px;padding:5px 8px;min-width:0}
+ .mobile-nav .nav-item:not([open])>.dropdown{display:none}
+ .demo-wrap{margin-top:25px}
+ .demo-grid{grid-template-columns:1fr}
+}
+@media(min-width:851px){.mobile-panel{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header" id="siteHeader">
+ <div class="header-inner">
+  <a class="brand" href="https://motaalemsmart.wordpress.com/" aria-label="المتعلم الذكي - الصفحة الرئيسية">
+   <span class="brand-mark" aria-hidden="true">م</span>
+   <span><span class="brand-name">المتعلم الذكي</span><br><span class="brand-tag">نتعلم بذكاء ونصنع المستقبل</span></span>
+  </a>
+  <nav class="main-nav" aria-label="القائمة الرئيسية">
+   <a class="nav-link" href="https://motaalemsmart.wordpress.com/">الرئيسية</a>
+   <details class="nav-item"><summary class="nav-trigger">الدورات التعليمية <i class="chevron"></i></summary><div class="dropdown">
+    <span class="dropdown-label">الدورات التفاعلية</span>
+    <a href="https://motaalemsmart.github.io/interactive-courses/">جميع الدورات التعليمية</a>
+    <a href="https://motaalemsmart.github.io/interactive-courses/courses/excel/">Excel التفاعلي</a>
+    <a href="https://motaalemsmart.github.io/interactive-courses/courses/ai-beginners/">الذكاء الاصطناعي للمبتدئين</a>
+    <a href="https://motaalemsmart.github.io/interactive-courses/courses/content-creation/">صناعة المحتوى</a>
+    <a href="https://motaalemsmart.github.io/interactive-courses/courses/powerpoint/">PowerPoint</a>
+    <a href="https://motaalemsmart.github.io/interactive-courses/courses/word/">Microsoft Word</a>
+   </div></details>
+   <details class="nav-item"><summary class="nav-trigger">تعلّم الإنجليزية <i class="chevron"></i></summary><div class="dropdown">
+    <a href="https://motaalemsmart.wordpress.com/english/">بوابة تعلّم الإنجليزية</a>
+    <a href="https://motaalemsmart.github.io/english-a1/">المستوى A1</a>
+    <a href="https://motaalemsmart.github.io/english-a2/units.html">المستوى A2</a>
+   </div></details>
+   <details class="nav-item"><summary class="nav-trigger">تعلّم البرمجة <i class="chevron"></i></summary><div class="dropdown">
+    <a href="https://motaalemsmart.wordpress.com/learn-programming/">جميع مسارات البرمجة</a>
+    <a href="https://motaalemsmart.github.io/smart-learner-tools/python-course/">Python التفاعلي</a>
+    <a href="https://motaalemsmart.wordpress.com/courses/javascript-from-zero-interactive-web/">JavaScript</a>
+    <a href="https://motaalemsmart.wordpress.com/courses/react-from-zero/">React</a>
+   </div></details>
+   <a class="nav-link" href="https://motaalemsmart.github.io/design-world/">عالم التصميم</a>
+   <a class="nav-link" href="https://motaalemsmart.github.io/smart-learner-tools/hub/">أدواتك الذكية</a>
+   <a class="nav-link" href="https://motaalemsmart.wordpress.com/">المدونة</a>
+  </nav>
+  <div class="header-actions">
+   <a class="search-link" href="https://motaalemsmart.wordpress.com/" aria-label="البحث">⌕</a>
+   <button class="mobile-toggle" id="mobileToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  </div>
+ </div>
+ <div class="mobile-panel"><nav class="mobile-nav" aria-label="قائمة الهاتف">
+  <a class="nav-link" href="https://motaalemsmart.wordpress.com/">الرئيسية</a>
+  <details class="nav-item"><summary class="nav-trigger">الدورات التعليمية <i class="chevron"></i></summary><div class="dropdown">
+   <a href="https://motaalemsmart.github.io/interactive-courses/">جميع الدورات التعليمية</a><a href="https://motaalemsmart.github.io/interactive-courses/courses/excel/">Excel التفاعلي</a><a href="https://motaalemsmart.github.io/interactive-courses/courses/ai-beginners/">الذكاء الاصطناعي للمبتدئين</a><a href="https://motaalemsmart.github.io/interactive-courses/courses/content-creation/">صناعة المحتوى</a><a href="https://motaalemsmart.github.io/interactive-courses/courses/powerpoint/">PowerPoint</a><a href="https://motaalemsmart.github.io/interactive-courses/courses/word/">Microsoft Word</a>
+  </div></details>
+  <details class="nav-item"><summary class="nav-trigger">تعلّم الإنجليزية <i class="chevron"></i></summary><div class="dropdown"><a href="https://motaalemsmart.wordpress.com/english/">بوابة تعلّم الإنجليزية</a><a href="https://motaalemsmart.github.io/english-a1/">المستوى A1</a><a href="https://motaalemsmart.github.io/english-a2/units.html">المستوى A2</a></div></details>
+  <details class="nav-item"><summary class="nav-trigger">تعلّم البرمجة <i class="chevron"></i></summary><div class="dropdown"><a href="https://motaalemsmart.wordpress.com/learn-programming/">جميع مسارات البرمجة</a><a href="https://motaalemsmart.github.io/smart-learner-tools/python-course/">Python التفاعلي</a><a href="https://motaalemsmart.wordpress.com/courses/javascript-from-zero-interactive-web/">JavaScript</a><a href="https://motaalemsmart.wordpress.com/courses/react-from-zero/">React</a></div></details>
+  <a class="nav-link" href="https://motaalemsmart.github.io/design-world/">عالم التصميم</a><a class="nav-link" href="https://motaalemsmart.github.io/smart-learner-tools/hub/">أدواتك الذكية</a><a class="nav-link" href="https://motaalemsmart.wordpress.com/">المدونة</a>
+ </nav></div>
+</header>
+<main class="demo-wrap">
+ <div class="preview-note"><strong>صفحة اختبار فقط:</strong> هذا نموذج أولي للهيدر الموحد. لم يتم تطبيقه على المدونة أو على أي دورة أو أداة أخرى. جرّب القوائم على الحاسوب والهاتف قبل إبداء الرأي.</div>
+ <section class="hero"><span class="eyebrow">تجربة تنقل موحدة</span><h1>كل ما تتعلمه… في مكان واحد</h1><p>نموذج أولي يجمع بوابات المتعلم الذكي ودوراته ومساراته وأدواته في شريط تنقل واحد، مع قوائم واضحة وتجربة متجاوبة مع مختلف الشاشات.</p></section>
+ <section class="demo-grid">
+  <article class="demo-card"><div class="symbol">▤</div><h2>الدورات التعليمية</h2><p>انتقال مباشر إلى الدورات التفاعلية دون صفحات وسيطة غير ضرورية.</p></article>
+  <article class="demo-card"><div class="symbol">文</div><h2>تعلّم الإنجليزية</h2><p>الوصول إلى بوابة اللغة والمستويات المتاحة من القائمة المنسدلة.</p></article>
+  <article class="demo-card"><div class="symbol">⌘</div><h2>تعلّم البرمجة</h2><p>الوصول إلى المسارات والمختبرات التفاعلية من مكان واحد.</p></article>
+ </section>
+ <div class="test-links"><a href="https://motaalemsmart.wordpress.com/">الصفحة الرئيسية</a><a href="https://motaalemsmart.github.io/interactive-courses/">الدورات التعليمية</a><a href="https://motaalemsmart.wordpress.com/english/">تعلّم الإنجليزية</a><a href="https://motaalemsmart.wordpress.com/learn-programming/">تعلّم البرمجة</a><a href="https://motaalemsmart.github.io/smart-learner-tools/hub/">الأدوات الذكية</a></div>
+</main>
+<footer>المتعلم الذكي · نموذج معاينة للهيدر الموحد</footer>
+<script>
+const header=document.getElementById('siteHeader'),toggle=document.getElementById('mobileToggle');
+toggle.addEventListener('click',()=>{const open=header.classList.toggle('mobile-open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');toggle.textContent=open?'×':'☰'});
+document.querySelectorAll('details.nav-item').forEach(item=>{item.addEventListener('toggle',()=>{if(item.open){const siblings=[...item.parentElement.querySelectorAll('details.nav-item')];siblings.forEach(s=>{if(s!==item)s.open=false})}})});
+document.addEventListener('click',e=>{if(!header.contains(e.target)){document.querySelectorAll('details.nav-item').forEach(x=>x.open=false)}});
+</script>
+</body></html>
