@@ -113,12 +113,15 @@ try {
   const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==", "base64");
   await check("image-resizer", async page => {
     await page.locator("#f").setInputFiles({ name: "tiny.png", mimeType: "image/png", buffer: png });
+    await page.locator("#preview img").waitFor({ state: "visible" });
     await page.locator("#w").fill("4"); await page.locator("#h").fill("4");
     const download = page.waitForEvent("download"); await page.locator("#go").click();
     assert.match((await download).suggestedFilename(), /resized-image/);
   });
   await check("image-compressor", async page => {
     await page.locator("#f").setInputFiles({ name: "tiny.png", mimeType: "image/png", buffer: png });
+    await page.locator("#out").waitFor({ state: "visible" });
+    await page.waitForFunction(() => document.querySelector("#out").textContent.includes("الحجم الأصلي"));
     const download = page.waitForEvent("download"); await page.locator("#go").click();
     assert.match((await download).suggestedFilename(), /compressed-image/);
   });
