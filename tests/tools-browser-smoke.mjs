@@ -110,7 +110,7 @@ try {
     await page.locator("#go").click();
     assert.match(await page.locator("#msg").innerText(), /أدخل نصًا/);
   });
-  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVQImWP8z8Dwn4GBgYGJAQoAHgQCAf8H1l8AAAAASUVORK5CYII=", "base64");
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==", "base64");
   await check("image-resizer", async page => {
     await page.locator("#f").setInputFiles({ name: "tiny.png", mimeType: "image/png", buffer: png });
     await page.locator("#w").fill("4"); await page.locator("#h").fill("4");
