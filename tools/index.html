@@ -35,7 +35,7 @@ main{width:min(1120px,calc(100% - 28px));margin:28px auto 40px}
 .filter:hover,.filter.active{background:var(--blue);border-color:var(--blue);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .tool-card{display:flex;flex-direction:column;min-height:185px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 5px 18px #173b5b08;transition:transform .18s,box-shadow .18s,border-color .18s}
-.tool-card:hover{transform:translateY(-3px);border-color:#c6d5e4;box-shadow:0 10px 24px #173b5b12}
+.tool-card:hover{transform:translateY(-3px);border-color:#c6d5e4;box-shadow:0 10px 24px #173b5b12}.tool-card[hidden]{display:none}
 .tool-top{display:flex;align-items:center;gap:11px;margin-bottom:9px}
 .tool-icon{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border-radius:12px;background:#edf3f9;color:var(--blue);font-size:21px}
 .tool-card h3{margin:0;color:var(--blue);font-size:16px;line-height:1.5}
@@ -92,7 +92,7 @@ footer a{color:var(--blue);font-weight:700}
     <a class="tool-card" href="html-encoder/" data-cat="dev" data-search="محول HTML ترميز فك ترميز رموز"><div class="tool-top"><span class="tool-icon">&lt;/&gt;</span><h3>محول HTML</h3></div><p>رمّز رموز HTML الخاصة أو فك ترميزها إلى نص مقروء بأمان.</p><span class="open-tool">استخدم الأداة <span>←</span></span></a>
   </section>
   <div class="empty" id="emptyState">لم نعثر على أداة مطابقة. جرّب كلمة بحث أخرى أو اختر تصنيفًا مختلفًا.</div>
-  <aside class="privacy">🔒 **خصوصيتك مهمة:** معظم الأدوات تعالج البيانات مباشرة داخل متصفحك ولا ترفع النصوص أو الصور إلى خوادمنا. مولد QR يحتاج إلى تحميل مكتبة خارجية عبر الإنترنت لإنشاء الرمز.</aside>
+  <aside class="privacy">🔒 <strong>خصوصيتك مهمة:</strong> معظم الأدوات تعالج البيانات مباشرة داخل متصفحك ولا ترفع النصوص أو الصور إلى خوادمنا. مولد QR يحتاج إلى تحميل مكتبة خارجية عبر الإنترنت لإنشاء الرمز.</aside>
 </main>
 <footer>© المتعلم الذكي — نتعلم بذكاء، ونطور مهاراتنا، ونصنع مستقبلاً أفضل.<br><a href="https://motaalemsmart.wordpress.com/">العودة إلى مدونة المتعلم الذكي</a></footer>
 <script>
