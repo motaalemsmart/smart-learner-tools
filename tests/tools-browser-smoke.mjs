@@ -140,6 +140,19 @@ try {
     assert.equal(await page.locator("#b").inputValue(), "<script>alert(1)</script> & مرحبا");
     assert.equal(await page.locator("script").count(), 1);
   });
+
+  await check("tools-hub", async page => {
+    await page.goto("http://127.0.0.1:4173/tools/index.html", { waitUntil: "domcontentloaded" });
+    assert.equal(await page.locator("#toolGrid .tool-card").count(), 15);
+    await page.locator("#toolSearch").fill("ضغط الصور");
+    assert.equal(await page.locator("#toolGrid .tool-card:visible").count(), 1);
+    assert.match(await page.locator("#toolGrid .tool-card:visible").innerText(), /ضغط الصور/);
+    await page.locator("#toolSearch").fill("");
+    await page.locator('[data-filter="calc"]').click();
+    assert.equal(await page.locator("#toolGrid .tool-card:visible").count(), 4);
+    const hrefs = await page.locator("#toolGrid .tool-card").evaluateAll(items => items.map(item => item.getAttribute("href")));
+    assert.equal(new Set(hrefs).size, 15, "tool links must be unique");
+  });
   if (failures.length) { console.error(JSON.stringify(failures, null, 2)); process.exitCode = 1; }
 } finally {
   await browser.close();
