@@ -46,4 +46,5 @@ function run(){const code=$('codeEditor').value;const frame=document.createEleme
 $('runBtn').onclick=run;$('resetBtn').onclick=()=>{$('codeEditor').value=lessons[current][3];$('output').textContent='تمت استعادة المثال.'};$('copyBtn').onclick=()=>navigator.clipboard?.writeText($('codeEditor').value).then(()=>$('output').textContent='تم نسخ الكود.');
 $('checkQuiz').onclick=()=>{const choice=document.querySelector('input[name="answer"]:checked');if(!choice){$('quizFeedback').textContent='اختر إجابة أولًا.';return}const l=lessons[current];$('quizFeedback').textContent=Number(choice.value)===l[7]?'✓ إجابة صحيحة. '+l[8]:'ليست الإجابة الصحيحة. '+l[8];$('quizFeedback').style.color=Number(choice.value)===l[7]?'#16845b':'#a34a32'};
 $('completeBtn').onclick=()=>{if(!completed.includes(current))completed.push(current);localStorage.setItem('sl-js-done',JSON.stringify(completed));renderList();$('quizFeedback').textContent='تم تسجيل إكمال الدرس في هذا المتصفح.'};$('prevBtn').onclick=()=>show(current-1);$('nextBtn').onclick=()=>show(current+1);show(0);
-</script></body></html>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
+</body></html>
