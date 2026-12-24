@@ -17,6 +17,15 @@ main{width:min(1080px,calc(100% - 28px));margin:28px auto 40px}.intro{margin:0 0
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .game{display:flex;gap:15px;align-items:flex-start;padding:20px;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px #173b5b08;transition:.18s}
 .game:hover{transform:translateY(-3px);border-color:#c6d5e4;box-shadow:0 10px 24px #173b5b12}
+.library-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.library-head .intro{margin:0;text-align:right}
+.count{margin:0;color:var(--blue);font-size:13px;font-weight:800;background:#fff;border:1px solid var(--line);border-radius:24px;padding:5px 12px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.filter{border:1px solid var(--line);border-radius:24px;padding:8px 14px;background:#fff;color:var(--blue);font:700 13px Cairo,Tahoma,sans-serif;cursor:pointer}
+.filter:hover,.filter.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.game[hidden]{display:none!important}
+.empty{display:none;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--muted)}
+
 .ico{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border-radius:15px;background:#edf3f9;font-size:29px}
 .info{flex:1}.info h2{font-size:19px;color:var(--blue);margin:0 0 5px}.info p{font-size:13px;color:var(--muted);margin:0 0 12px}
 .play{display:inline-flex;align-items:center;gap:7px;color:var(--blue2);font-weight:800;font-size:13px}.play b{color:var(--gold);font-size:19px}
@@ -32,15 +41,26 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <p>اختر لعبتك المفضلة، واختبر معلوماتك وذاكرتك ومهاراتك. جميع الألعاب هنا في مكان واحد، والضغط على أي بطاقة ينقلك إلى اللعبة مباشرة.</p>
 </header>
 <main>
-<p class="intro">مكتبة الألعاب المتاحة — اختر لعبة وابدأ التحدي فورًا.</p>
-<section class="grid" aria-label="جميع الألعاب التعليمية">
-<a class="game" href="https://motaalemsmart.github.io/smart-learner-tools/general-knowledge.html"><span class="ico">🎯</span><span class="info"><h2>تحدي المعلومات العامة</h2><p>اختبر ثقافتك في أسئلة متدرجة، واحصل على تصحيح فوري ونتيجة نهائية.</p><span class="play">ابدأ التحدي <b>←</b></span></span></a>
-<a class="game" href="https://motaalemsmart.github.io/smart-learner-tools/memory-game.html"><span class="ico">🧠</span><span class="info"><h2>اختبر ذاكرتك</h2><p>اعثر على البطاقات المتطابقة واختبر قوة التركيز والذاكرة.</p><span class="play">ابدأ اللعب <b>←</b></span></span></a>
-<a class="game" href="https://motaalemsmart.github.io/smart-learner-tools/word-challenge.html"><span class="ico">🔤</span><span class="info"><h2>تحدي الكلمات</h2><p>رتّب الحروف المبعثرة واكتشف الكلمات الصحيحة واجمع النقاط.</p><span class="play">ابدأ التحدي <b>←</b></span></span></a>
-<a class="game" href="https://motaalemsmart.github.io/smart-learner-tools/mental-math-challenge.html"><span class="ico">➗</span><span class="info"><h2>تحدي الحساب الذهني</h2><p>تدرّب على الجمع والطرح والضرب والقسمة واختر مستوى الصعوبة.</p><span class="play">ابدأ التحدي <b>←</b></span></span></a>
+<div class="library-head"><p class="intro">مكتبة الألعاب التعليمية — اختر المجال المناسب لك، ثم افتح اللعبة وابدأ مباشرة.</p><p class="count" id="gameCount" aria-live="polite">4 ألعاب متاحة</p></div>
+<nav class="filters" aria-label="تصفية الألعاب">
+<button class="filter active" type="button" data-filter="all" aria-pressed="true">كل الألعاب</button>
+<button class="filter" type="button" data-filter="knowledge" aria-pressed="false">المعلومات والثقافة</button>
+<button class="filter" type="button" data-filter="memory" aria-pressed="false">الذاكرة والتركيز</button>
+<button class="filter" type="button" data-filter="words" aria-pressed="false">اللغة والكلمات</button>
+<button class="filter" type="button" data-filter="math" aria-pressed="false">الرياضيات</button>
+</nav>
+<section class="grid" id="gamesGrid" aria-label="جميع الألعاب التعليمية">
+<a class="game" data-category="knowledge" href="https://motaalemsmart.github.io/smart-learner-tools/general-knowledge.html"><span class="ico">🎯</span><span class="info"><h2>تحدي المعلومات العامة</h2><p>اختبر ثقافتك في أسئلة متدرجة، واحصل على تصحيح فوري ونتيجة نهائية.</p><span class="play">ابدأ التحدي <b>←</b></span></span></a>
+<a class="game" data-category="memory" href="https://motaalemsmart.github.io/smart-learner-tools/memory-game.html"><span class="ico">🧠</span><span class="info"><h2>اختبر ذاكرتك</h2><p>اعثر على البطاقات المتطابقة واختبر قوة التركيز والذاكرة.</p><span class="play">ابدأ اللعب <b>←</b></span></span></a>
+<a class="game" data-category="words" href="https://motaalemsmart.github.io/smart-learner-tools/word-challenge.html"><span class="ico">🔤</span><span class="info"><h2>تحدي الكلمات</h2><p>رتّب الحروف المبعثرة واكتشف الكلمات الصحيحة واجمع النقاط.</p><span class="play">ابدأ التحدي <b>←</b></span></span></a>
+<a class="game" data-category="math" href="https://motaalemsmart.github.io/smart-learner-tools/mental-math-challenge.html"><span class="ico">➗</span><span class="info"><h2>تحدي الحساب الذهني</h2><p>تدرّب على الجمع والطرح والضرب والقسمة واختر مستوى الصعوبة.</p><span class="play">ابدأ التحدي <b>←</b></span></span></a>
 </section>
+<div class="empty" id="emptyGames">لا توجد ألعاب في هذا التصنيف.</div>
 <nav class="nav" aria-label="روابط التنقل"><a href="https://motaalemsmart.wordpress.com/">⌂ العودة إلى الصفحة الرئيسية</a><a class="primary" href="https://motaalemsmart.github.io/smart-learner-tools/hub/">← العودة إلى كل أدواتك الذكية</a></nav>
 </main>
 <footer>© المتعلم الذكي — نتعلم بذكاء، ونطور مهاراتنا، ونصنع مستقبلاً أفضل.</footer>
+<script>
+(()=>{const cards=[...document.querySelectorAll('.game')],buttons=[...document.querySelectorAll('.filter')],count=document.getElementById('gameCount'),empty=document.getElementById('emptyGames');let active='all';function update(){let shown=0;cards.forEach(card=>{const visible=active==='all'||card.dataset.category===active;card.hidden=!visible;if(visible)shown++});count.textContent=shown.toLocaleString('ar-EG')+' ألعاب متاحة';empty.style.display=shown?'none':'block'}buttons.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.filter;buttons.forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected))});update()}));update()})();
+</script>
 </body>
 </html>
