@@ -85,4 +85,5 @@ $("mergeBranch").onclick=()=>{terminal("git switch main");terminal("git merge "+
 $("pushRemote").onclick=()=>{terminal("git push -u origin "+branch);terminal("Simulation only: no network connection or real GitHub push was performed.");};
 $("resetSim").onclick=()=>{simFiles=[{name:"index.html",state:"modified"},{name:"style.css",state:"untracked"},{name:"README.md",state:"committed"}];commits=0;branch="main";$("terminal").textContent="Git Simulator v1.0\n$ git status\nOn branch main\nnothing to commit, working tree clean";renderFiles();};
 renderFiles();show(0);
-</script></body></html>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
+</body></html>
