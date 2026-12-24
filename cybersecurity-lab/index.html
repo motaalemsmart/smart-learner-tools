@@ -55,4 +55,5 @@ $('validateInput').onclick=()=>{const n=$('displayName').value.trim(),e=$('email
 $('checkHeaders').onclick=()=>{const h=$('headers').value.toLowerCase();const list=['content-security-policy','strict-transport-security','x-content-type-options','referrer-policy','permissions-policy'];$('headersOutput').innerHTML=list.map(x=>'<div class="'+(new RegExp('^'+x+':','m').test(h)?'good':'bad')+'">'+(new RegExp('^'+x+':','m').test(h)?'✓ موجودة: ':'✕ غير موجودة: ')+x+'</div>').join('')+'<p class="note">الوجود وحده لا يعني أن القيمة صحيحة أو آمنة. اختبر الإعدادات على بيئة غير إنتاجية أولًا.</p>';};
 $('makeRisk').onclick=()=>{const a=$('asset').value.trim(),t=$('threat').value,m=$('mitigation').value.trim();if(!a||!m){$('riskOutput').textContent='أدخل الأصل والإجراء الدفاعي.';return;}$('riskOutput').textContent='الأصل: '+a+'\nالتهديد: '+t+'\nالإجراء الدفاعي: '+m+'\nالمتابعة: تحديد مالك للإجراء وموعد مراجعة.';};
 show(0);
-</script></body></html>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
+</body></html>
