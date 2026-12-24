@@ -14,7 +14,7 @@ const server = createServer(async (req, res) => {
     if (file !== root && !file.startsWith(root + sep)) throw new Error("Invalid path");
     res.writeHead(200, { "content-type": mime[extname(file)] || "application/octet-stream" });
     res.end(await readFile(file));
-  } catch { res.writeHead(404); res.end("Not found"); }
+  } catch { if (!res.headersSent) res.writeHead(404); if (!res.writableEnded) res.end("Not found"); }
 });
 await new Promise(resolve => server.listen(4173, "127.0.0.1", resolve));
 const browser = await chromium.launch({ headless: true });
@@ -110,6 +110,12 @@ try {
   await check("qr-generator", async page => {
     await page.locator("#go").click();
     assert.match(await page.locator("#msg").innerText(), /أدخل نصًا/);
+    await page.locator("#data").fill("https://example.com");
+    await page.locator("#go").click();
+    await page.waitForFunction(() => !!document.querySelector("#qr canvas, #qr img"), null, { timeout: 20000 });
+    const download = page.waitForEvent("download");
+    await page.locator("#save").click();
+    assert.match((await download).suggestedFilename(), /smart-learner-qr\.png/);
   });
   const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==", "base64");
   await check("image-resizer", async page => {
