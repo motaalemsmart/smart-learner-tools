@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: smart-tools-browser-tests-\${{ github.ref }}
+  group: smart-tools-browser-tests-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   browser-tests:
