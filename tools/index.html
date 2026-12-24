@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b68">
+<meta name="description" content="منصة أدوات المتعلم الذكي: أدوات مجانية للكتابة والحساب والصور والملفات والبرمجة، تعمل مباشرة في متصفحك.">
+<title>منصة أدوات المتعلم الذكي | كل أدواتك في مكان واحد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#123b68;--blue2:#1d568d;--gold:#d5a63b;--ink:#203247;--muted:#68798c;--bg:#f3f6fa;--line:#dfe7ef;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,Arial,sans-serif;line-height:1.75}
+a{color:inherit;text-decoration:none}
+.hero{background:linear-gradient(130deg,#102f53,var(--blue2));color:#fff;text-align:center;padding:38px 18px 34px;border-bottom:5px solid var(--gold)}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#f6d77d;font-weight:800;margin-bottom:12px}
+.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff55;border-radius:13px;font-size:22px}
+.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.35;margin:0 0 8px;font-weight:800}
+.hero p{margin:0 auto 22px;max-width:680px;color:#e4edf7;font-size:15px}
+.search-wrap{max-width:680px;margin:auto;position:relative}
+.search-wrap input{width:100%;height:56px;border:2px solid #ffffff55;border-radius:14px;padding:10px 50px 10px 16px;font:600 16px "Cairo",sans-serif;color:var(--ink);background:#fff;outline:none}
+.search-wrap input:focus{border-color:var(--gold);box-shadow:0 0 0 4px #d5a63b33}
+.search-icon{position:absolute;right:17px;top:12px;font-size:21px;color:var(--blue)}
+.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+.trust span{font-size:12px;color:#f7e7bd;background:#ffffff12;border:1px solid #ffffff30;border-radius:30px;padding:4px 12px}
+main{width:min(1120px,calc(100% - 28px));margin:28px auto 40px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.section-head h2{margin:0;color:var(--blue);font-size:22px}
+.section-head p{margin:0;color:var(--muted);font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.filter{border:1px solid var(--line);border-radius:30px;padding:8px 15px;background:#fff;color:var(--blue);font:700 13px "Cairo",sans-serif;cursor:pointer}
+.filter:hover,.filter.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{display:flex;flex-direction:column;min-height:185px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 5px 18px #173b5b08;transition:transform .18s,box-shadow .18s,border-color .18s}
+.tool-card:hover{transform:translateY(-3px);border-color:#c6d5e4;box-shadow:0 10px 24px #173b5b12}
+.tool-top{display:flex;align-items:center;gap:11px;margin-bottom:9px}
+.tool-icon{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border-radius:12px;background:#edf3f9;color:var(--blue);font-size:21px}
+.tool-card h3{margin:0;color:var(--blue);font-size:16px;line-height:1.5}
+.tool-card p{margin:0 0 13px;color:var(--muted);font-size:13px;line-height:1.7;flex:1}
+.open-tool{display:inline-flex;align-items:center;gap:6px;color:var(--blue2);font-size:13px;font-weight:800}
+.open-tool span{color:var(--gold);font-size:18px}
+.empty{display:none;text-align:center;padding:30px 15px;background:#fff;border:1px dashed #cbd7e3;border-radius:14px;color:var(--muted)}
+.privacy{margin-top:25px;padding:15px 17px;border-right:4px solid var(--gold);border-radius:12px;background:#fff;color:var(--muted);font-size:13px}
+footer{text-align:center;padding:24px 15px 30px;color:var(--muted);font-size:13px}
+footer a{color:var(--blue);font-weight:700}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hero{padding:28px 14px 25px}.hero p{font-size:14px}.search-wrap input{height:52px;font-size:14px}.section-head{display:block}.section-head p{margin-top:3px}.grid{grid-template-columns:1fr;gap:10px}.tool-card{min-height:0;padding:15px}.filters{gap:6px}.filter{padding:7px 12px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>المتعلم الذكي</span></div>
+  <h1>كل أدواتك الذكية في مكان واحد</h1>
+  <p>أدوات مجانية وبسيطة تساعدك على الكتابة والحساب وتنظيم أعمالك والتعامل مع الصور والملفات — دون تعقيد.</p>
+  <div class="search-wrap">
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <input id="toolSearch" type="search" placeholder="ابحث عن أداة... مثل: عداد الكلمات أو ضغط الصور" aria-label="ابحث عن أداة">
+  </div>
+  <div class="trust"><span>✓ مجانية</span><span>✓ سهلة الاستخدام</span><span>✓ تعمل مباشرة</span><span>✓ خصوصيتك أولًا</span></div>
+</header>
+<main>
+  <div class="section-head">
+    <h2>اكتشف الأدوات</h2>
+    <p id="resultCount" aria-live="polite">15 أداة متاحة</p>
+  </div>
+  <nav class="filters" aria-label="تصفية الأدوات">
+    <button class="filter active" type="button" data-filter="all" aria-pressed="true">كل الأدوات</button>
+    <button class="filter" type="button" data-filter="text" aria-pressed="false">النصوص والكتابة</button>
+    <button class="filter" type="button" data-filter="calc" aria-pressed="false">الحاسبات والتحويل</button>
+    <button class="filter" type="button" data-filter="utility" aria-pressed="false">أدوات مساعدة</button>
+    <button class="filter" type="button" data-filter="image" aria-pressed="false">الصور</button>
+    <button class="filter" type="button" data-filter="dev" aria-pressed="false">المطورون</button>
+  </nav>
+  <section class="grid" id="toolGrid" aria-label="قائمة الأدوات">
+    <a class="tool-card" href="word-counter/" data-cat="text" data-search="عداد الكلمات الحروف الجمل الفقرات النصوص"><div class="tool-top"><span class="tool-icon">文</span><h3>عداد الكلمات والحروف</h3></div><p>احسب الكلمات والحروف والجمل والفقرات والأسطر في النص العربي أو الإنجليزي.</p><span class="open-tool">استخدم الأداة <span>←</span></span></a>
+    <a class="tool-card" href="line-paragraph-counter/" data-cat="text" data-search="عداد الأسطر الفقرات السطور النص"><div class="tool-top"><span class="tool-icon">☷</span><h3>عداد الأسطر والفقرات</h3></div><p>اعرف إجمالي الأسطر والأسطر الفارغة وعدد الفقرات في نصك.</p><span class="open-tool">استخدم الأداة <span>←</span></span></a>
+    <a class="tool-card" href="text-case-converter/" data-cat="text" data-search="تحويل حالة الأحرف uppercase lowercase حروف كبيرة صغيرة"><div class="tool-top"><span class="tool-icon">Aa</span><h3>محول حالة الأحرف</h3></div><p>حوّل النص الإنجليزي إلى أحرف كبيرة أو صغيرة أو نمط العناوين.</p><span class="open-tool">استخدم الأداة <span>←</span></span></a>
+    <a class="tool-card" href="text-formatter/" data-cat="text" data-search="تنسيق النصوص المسافات الفراغات التكرار"><div class="tool-top"><span class="tool-icon">≡</span><h3>منسق النصوص</h3></div><p>نظّم المسافات الزائدة والأسطر الفارغة ونظّف النص بسرعة.</p><span class="open-tool">استخدم الأداة <span>←</span></span></a>
+    <a class="tool-card" href="text-diff/" data-cat="text" data-search="مقارنة النصوص الاختلافات التعديلات"><div class="tool-top"><span class="tool-icon">⇄</span><h3>مقارنة النصوص</h3></div><p>قارن بين نسختين من النص واكتشف الأسطر المضافة والمحذوفة.</p><span class="open-tool">استخدم الأداة <span>←</span></span></a>
+    <a class="tool-card" href="percentage-calculator/" data-cat="calc" data-search="حاسبة النسبة المئوية"><div class="tool-top"><span class="tool-icon">％</span><h3>حاسبة النسبة المئوية</h3></div><p>احسب نسبة من رقم أو استخرج النسبة أو نسبة التغير بين قيمتين.</p><span class="open-tool">استخدم الأداة <span>←</span></span></a>
+    <a class="tool-card" href="discount-calculator/" data-cat="calc" data-search="حاسبة الخصم السعر التوفير"><div class="tool-top"><span class="tool-icon">٪</span><h3>حاسبة الخصومات</h3></div><p>احسب قيمة الخصم والمبلغ الذي ستوفره والسعر النهائي بعد الخصم.</p><span class="open-tool">استخدم الأداة <span>←</span></span></a>
+    <a class="tool-card" href="age-calculator/" data-cat="calc" data-search="حاسبة العمر تاريخ الميلاد السنوات الأشهر الأيام"><div class="tool-top"><span class="tool-icon">◷</span><h3>حاسبة العمر</h3></div><p>احسب عمرك بالسنوات والأشهر والأيام انطلاقًا من تاريخ الميلاد.</p><span class="open-tool">استخدم الأداة <span>←</span></span></a>
+    <a class="tool-card" href="unit-converter/" data-cat="calc" data-search="محول الوحدات الطول الوزن الحجم الحرارة"><div class="tool-top"><span class="tool-icon">⇌</span><h3>محول الوحدات</h3></div><p>حوّل وحدات الطول والوزن والحجم ودرجات الحرارة بسهولة.</p><span class="open-tool">استخدم الأداة <span>←</span></span></a>
+    <a class="tool-card" href="password-generator/" data-cat="utility" data-search="مولد كلمات المرور كلمة مرور آمنة"><div class="tool-top"><span class="tool-icon">⚿</span><h3>مولد كلمات المرور</h3></div><p>أنشئ كلمة مرور قوية مع اختيار الطول وأنواع الرموز المستخدمة.</p><span class="open-tool">استخدم الأداة <span>←</span></span></a>
+    <a class="tool-card" href="qr-generator/" data-cat="utility" data-search="مولد QR كيو آر رمز الاستجابة السريعة"><div class="tool-top"><span class="tool-icon">▦</span><h3>مولد QR Code</h3></div><p>حوّل رابطًا أو نصًا إلى رمز QR قابل للحفظ والمشاركة.</p><span class="open-tool">استخدم الأداة <span>←</span></span></a>
+    <a class="tool-card" href="image-resizer/" data-cat="image" data-search="تغيير حجم الصور الأبعاد المقاسات"><div class="tool-top"><span class="tool-icon">▧</span><h3>تغيير حجم الصور</h3></div><p>عدّل عرض الصورة وارتفاعها مع إمكانية الحفاظ على تناسب الأبعاد.</p><span class="open-tool">استخدم الأداة <span>←</span></span></a>
+    <a class="tool-card" href="image-compressor/" data-cat="image" data-search="ضغط الصور تقليل الحجم الجودة"><div class="tool-top"><span class="tool-icon">▣</span><h3>ضغط الصور</h3></div><p>قلّل حجم الصور واختر الصيغة والجودة المناسبة قبل التنزيل.</p><span class="open-tool">استخدم الأداة <span>←</span></span></a>
+    <a class="tool-card" href="json-formatter/" data-cat="dev" data-search="منسق JSON تنسيق كود المطورين"><div class="tool-top"><span class="tool-icon">{ }</span><h3>منسق JSON</h3></div><p>تحقق من صحة JSON ثم نسّقه للقراءة أو اختصره في سطر واحد.</p><span class="open-tool">استخدم الأداة <span>←</span></span></a>
+    <a class="tool-card" href="html-encoder/" data-cat="dev" data-search="محول HTML ترميز فك ترميز رموز"><div class="tool-top"><span class="tool-icon">&lt;/&gt;</span><h3>محول HTML</h3></div><p>رمّز رموز HTML الخاصة أو فك ترميزها إلى نص مقروء بأمان.</p><span class="open-tool">استخدم الأداة <span>←</span></span></a>
+  </section>
+  <div class="empty" id="emptyState">لم نعثر على أداة مطابقة. جرّب كلمة بحث أخرى أو اختر تصنيفًا مختلفًا.</div>
+  <aside class="privacy">🔒 **خصوصيتك مهمة:** معظم الأدوات تعالج البيانات مباشرة داخل متصفحك ولا ترفع النصوص أو الصور إلى خوادمنا. مولد QR يحتاج إلى تحميل مكتبة خارجية عبر الإنترنت لإنشاء الرمز.</aside>
+</main>
+<footer>© المتعلم الذكي — نتعلم بذكاء، ونطور مهاراتنا، ونصنع مستقبلاً أفضل.<br><a href="https://motaalemsmart.wordpress.com/">العودة إلى مدونة المتعلم الذكي</a></footer>
+<script>
+(() => {
+  const search = document.getElementById("toolSearch");
+  const cards = [...document.querySelectorAll(".tool-card")];
+  const filters = [...document.querySelectorAll(".filter")];
+  const count = document.getElementById("resultCount");
+  const empty = document.getElementById("emptyState");
+  let category = "all";
+  const update = () => {
+    const q = search.value.trim().toLocaleLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const matchesCategory = category === "all" || card.dataset.cat === category;
+      const matchesSearch = !q || (card.dataset.search + " " + card.innerText).toLocaleLowerCase().includes(q);
+      const show = matchesCategory && matchesSearch;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    count.textContent = visible.toLocaleString("ar-EG") + " أداة متاحة";
+    empty.style.display = visible ? "none" : "block";
+  };
+  search.addEventListener("input", update);
+  filters.forEach(button => button.addEventListener("click", () => {
+    category = button.dataset.filter;
+    filters.forEach(item => {
+      const active = item === button;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    update();
+  }));
+  update();
+})();
+</script>
+</body>
+</html>
