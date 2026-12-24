@@ -21,4 +21,5 @@ function phpRun(src){let vars={},out=[];src=src.replace(/<\?php|\?>/g,'').replac
 $('run').onclick=()=>{try{$('output').textContent=phpRun($('editor').value);}catch(e){$('output').textContent=e.message;}};
 $('restore').onclick=()=>{$('editor').value=lessons[current][2];};
 $('copy').onclick=()=>navigator.clipboard?.writeText($('editor').value).then(()=>$('output').textContent='تم نسخ الكود.');
-</script></body></html>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
+</body></html>
