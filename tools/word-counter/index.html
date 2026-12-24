@@ -90,7 +90,7 @@ footer a{color:var(--blue2);text-decoration:none;font-weight:700}
     const words = trimmed ? (trimmed.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu) || []).length : 0;
     const paragraphs = trimmed ? trimmed.split(/\n\s*\n+/).filter(p => p.trim()).length : 0;
     const lines = value.length ? value.split(/\n/).length : 0;
-    const sentences = trimmed ? (trimmed.match(/[.!؟?。؛;]+(?=\s|$)/gu) || []).length : 0;
+    const sentences = trimmed ? (trimmed.match(/[.!؟?。！？…]+[”’"'»）】]*?(?=\s|$)/gu) || []).length : 0;
     fields.words.textContent = words.toLocaleString('ar-EG');
     fields.chars.textContent = Array.from(value).length.toLocaleString('ar-EG');
     fields.noSpaces.textContent = Array.from(value.replace(/\s/gu, '')).length.toLocaleString('ar-EG');
