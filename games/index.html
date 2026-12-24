@@ -69,5 +69,6 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <script>
 (()=>{const cards=[...document.querySelectorAll('.game')],buttons=[...document.querySelectorAll('.filter')],count=document.getElementById('gameCount'),empty=document.getElementById('emptyGames');let active='all';function update(){let shown=0;cards.forEach(card=>{const visible=active==='all'||card.dataset.category===active;card.hidden=!visible;if(visible)shown++});count.textContent=shown.toLocaleString('ar-EG')+' ألعاب متاحة';empty.style.display=shown?'none':'block'}buttons.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.filter;buttons.forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected))});update()}));update()})();
 </script>
+<script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
 </body>
 </html>
