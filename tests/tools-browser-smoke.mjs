@@ -19,6 +19,7 @@ const server = createServer(async (req, res) => {
 await new Promise(resolve => server.listen(4173, "127.0.0.1", resolve));
 const browser = await chromium.launch({ headless: true });
 const failures = [];
+const digits = value => value.replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[^0-9]/g, "");
 const check = async (name, fn) => {
   const page = await browser.newPage({ acceptDownloads: true });
   const pageErrors = [];
@@ -44,16 +45,16 @@ try {
   }
   await check("word-counter", async page => {
     await page.locator("#textInput").fill("Hello world. مرحبا بالعالم!");
-    assert.equal((await page.locator("#words").innerText()).replace(/\D/g, ""), "4");
-    assert.equal((await page.locator("#sentences").innerText()).replace(/\D/g, ""), "2");
+    assert.equal(digits(await page.locator("#words").innerText()), "4");
+    assert.equal(digits(await page.locator("#sentences").innerText()), "2");
     await page.locator("#clearBtn").click();
     assert.equal((await page.locator("#words").innerText()).replace(/\D/g, ""), "0");
   });
   await check("line-paragraph-counter", async page => {
     await page.locator("#textInput").fill("alpha\n\nbeta");
-    assert.equal((await page.locator("#lines").innerText()).replace(/\D/g, ""), "3");
-    assert.equal((await page.locator("#nonEmptyLines").innerText()).replace(/\D/g, ""), "2");
-    assert.equal((await page.locator("#paragraphs").innerText()).replace(/\D/g, ""), "2");
+    assert.equal(digits(await page.locator("#lines").innerText()), "3");
+    assert.equal(digits(await page.locator("#nonEmptyLines").innerText()), "2");
+    assert.equal(digits(await page.locator("#paragraphs").innerText()), "2");
   });
   await check("text-case-converter", async page => {
     await page.locator("#a").fill("hello world");
@@ -76,7 +77,7 @@ try {
     await page.locator("#mode").selectOption("of");
     await page.locator("#x").fill("25"); await page.locator("#y").fill("200");
     await page.locator("#go").click();
-    assert.match(await page.locator("#out").innerText(), /50/);
+    assert.equal(digits(await page.locator("#out").innerText()), "50");
     await page.locator("#mode").selectOption("part");
     await page.locator("#y").fill("0"); await page.locator("#go").click();
     assert.match(await page.locator("#out").innerText(), /صفر/);
@@ -84,8 +85,8 @@ try {
   await check("discount-calculator", async page => {
     await page.locator("#p").fill("250"); await page.locator("#r").fill("20");
     await page.locator("#go").click();
-    assert.match(await page.locator("#f").innerText(), /200/);
-    assert.match(await page.locator("#s").innerText(), /50/);
+    assert.equal(digits(await page.locator("#f").innerText()), "200");
+    assert.equal(digits(await page.locator("#s").innerText()), "50");
   });
   await check("age-calculator", async page => {
     await page.locator("#d").fill("2999-01-01"); await page.locator("#go").click();
@@ -95,11 +96,11 @@ try {
     await page.locator("#t").selectOption("length");
     await page.locator("#a").selectOption("m"); await page.locator("#b").selectOption("km");
     await page.locator("#v").fill("1000"); await page.locator("#go").click();
-    assert.match(await page.locator("#out").innerText(), /1/);
+    assert.equal(digits(await page.locator("#out").innerText()), "1");
     await page.locator("#t").selectOption("temp");
     await page.locator("#a").selectOption("C"); await page.locator("#b").selectOption("F");
     await page.locator("#v").fill("100"); await page.locator("#go").click();
-    assert.match(await page.locator("#out").innerText(), /212/);
+    assert.equal(digits(await page.locator("#out").innerText()), "212");
   });
   await check("password-generator", async page => {
     await page.locator("#go").click();
