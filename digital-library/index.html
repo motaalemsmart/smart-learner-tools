@@ -11,15 +11,24 @@
 .sitebar{background:linear-gradient(115deg,#102b57,#1b4e87);color:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:20;box-shadow:0 5px 18px #102b5725}.sitebar a{color:#fff;text-decoration:none;font-weight:700}.sitebar .links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
 .tools{max-width:1180px;margin:20px auto 0;padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 22px #102b570b;position:sticky;top:74px;z-index:10}.tools label{display:block;font-weight:800;margin-bottom:8px}.searchrow{display:flex;gap:10px}.searchrow input{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;font:inherit}.searchrow button,.filter button{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.filter button{background:#edf3fa;color:#244b78;font-size:13px}.filter button.active{background:var(--gold);color:#172b40}.result-count{font-size:13px;color:var(--muted);margin-top:9px}
 .content{max-width:1200px;margin:22px auto 55px;padding:0 16px}.content .wp-block-group{max-width:100%}.content .wp-block-columns{display:flex;flex-wrap:wrap;gap:18px}.content .wp-block-column{flex:1 1 260px;min-width:0}.content .wp-block-group.has-background{padding:22px!important;border-radius:16px}.content h2{font-size:clamp(22px,3vw,30px)}.content h3{font-size:20px}.content p,.content li{line-height:1.9}.content .wp-block-button__link{display:inline-block;padding:10px 16px;border-radius:9px;text-decoration:none;background:var(--blue);color:#fff}.content figure{text-align:center}.content .is-layout-flex{gap:10px}.hidden-by-search{display:none!important}
-.digital-hero{position:relative;overflow:hidden;background:radial-gradient(circle at 12% 18%,#2b639e 0,transparent 34%),linear-gradient(125deg,#102b57 0%,#174b82 58%,#1d5b91 100%)!important;padding:clamp(34px,6vw,68px) 24px!important;box-shadow:0 18px 42px #12366b22}
-.digital-hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff24;border-radius:50%;left:-80px;bottom:-150px;box-shadow:0 0 0 28px #ffffff09,0 0 0 58px #ffffff07}
-.digital-hero h2{font-size:clamp(30px,5vw,48px)!important;line-height:1.35;margin:10px auto 12px!important;letter-spacing:-.5px}
-.digital-hero p{max-width:780px;margin:10px auto!important}
-.digital-hero .wp-block-image{margin:0 auto 12px!important}
-.digital-hero .wp-block-image img{width:76px!important;filter:drop-shadow(0 5px 12px #0003)}
-.digital-hero .wp-block-buttons{margin-top:22px}
-.digital-hero .wp-block-button__link{padding:12px 22px!important;box-shadow:0 5px 14px #0002}
-@media(max-width:700px){.digital-hero{padding:34px 16px!important}.digital-hero h2{font-size:30px!important}}
+.digital-hero{background:linear-gradient(120deg,#102b57,#1a4a80)!important;color:#fff;text-align:center;padding:42px 5% 34px!important;border:0!important;border-bottom:5px solid var(--gold)!important;border-radius:0!important;box-shadow:none!important}
+.digital-hero:after{display:none}
+.digital-hero h2{font-size:clamp(28px,4vw,44px)!important;line-height:1.35;margin:0 0 12px!important;letter-spacing:0;font-weight:800}
+.digital-hero p{max-width:760px;margin:0 auto 14px!important;color:#e0e9f5!important;line-height:1.9}
+.digital-hero .wp-block-image{display:none}
+.digital-hero .wp-block-buttons{margin-top:20px}
+.digital-hero .wp-block-button__link{padding:10px 16px!important;box-shadow:none}
+.tools{position:static;max-width:720px;margin:22px auto 0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;color:#fff}
+.tools label{color:#fff;text-align:right;margin:0 0 8px;font-size:14px}
+.searchrow{display:flex;gap:0;max-width:720px;margin:auto;padding:7px;background:#fff;border-radius:16px;box-shadow:0 12px 35px #071b382b}
+.searchrow input{height:52px;flex:1;min-width:0;border:0;border-radius:12px;padding:10px 15px;background:transparent;color:var(--ink);outline:0}
+.searchrow input:focus{border:0;box-shadow:inset 0 0 0 2px var(--gold)}
+.searchrow button{border:0;border-radius:11px;padding:10px 20px;background:var(--gold);color:#102b57;font-weight:800}
+.filters{justify-content:center;gap:8px;margin-top:16px}
+.filter button{border:1px solid #ffffff45;background:#ffffff12;color:#fff;border-radius:30px;padding:7px 13px;font-size:12px}
+.filter button:hover,.filter button.active{background:#fff;color:var(--blue);border-color:#fff}
+.result-count{color:#e0e9f5;text-align:center;font-size:12px}
+@media(max-width:700px){.digital-hero{padding:30px 14px 26px!important}.digital-hero h2{font-size:28px!important}.tools{margin-top:16px}.searchrow{padding:6px}.searchrow input{height:46px;font-size:14px}.searchrow button{padding:9px 12px}.filters{gap:6px}}
 @media(max-width:700px){.tools{margin:12px 10px 0;top:66px;padding:13px}.searchrow{flex-direction:column}.sitebar{padding:10px 4%}.sitebar .links{gap:9px;font-size:12px}.content{padding:0 10px}.content .wp-block-column{flex-basis:100%}}
 </style>
 </head><body>
@@ -670,6 +679,7 @@
 <!-- /wp:group -->
 </main>
 <script>
+(()=>{const tools=document.querySelector('.tools'),hero=document.querySelector('.digital-hero'),cta=hero&&hero.querySelector('.wp-block-buttons');if(tools&&hero){hero.insertBefore(tools,cta||null)}})();
 (()=>{const input=document.getElementById('library-search'),clear=document.getElementById('clear-search'),buttons=[...document.querySelectorAll('#filters button')],main=document.getElementById('library-content'),count=document.getElementById('result-count');let active='all';const sections=[...main.querySelectorAll('h2[id]')].map(h=>({id:h.id,heading:h,section:h.closest('.wp-block-group')||h.parentElement}));function run(){const q=input.value.trim().toLocaleLowerCase();let shown=0;const columns=[...main.querySelectorAll('.wp-block-column')];columns.forEach(el=>{const ok=!q||el.innerText.toLocaleLowerCase().includes(q);el.classList.toggle('hidden-by-search',!ok);if(ok)shown++});const groups=[...main.querySelectorAll('.wp-block-columns')];groups.forEach(g=>{const visible=[...g.querySelectorAll('.wp-block-column')].some(c=>!c.classList.contains('hidden-by-search'));g.classList.toggle('hidden-by-search',!visible)});sections.forEach(s=>{const match=active==='all'||s.id===active;const next=s.section; if(next && next!==main) next.classList.toggle('hidden-by-search',!match || (!!q && !next.innerText.toLocaleLowerCase().includes(q)))});count.textContent=q?'نتائج البحث: '+shown+' من بطاقات المصادر':'تصفح أقسام المكتبة ومصادرها';}input.addEventListener('input',()=>{active='all';buttons.forEach(b=>b.classList.toggle('active',b.dataset.target==='all'));run()});clear.addEventListener('click',()=>{input.value='';active='all';buttons.forEach(b=>b.classList.toggle('active',b.dataset.target==='all'));run();input.focus()});buttons.forEach(b=>b.addEventListener('click',()=>{active=b.dataset.target;input.value='';buttons.forEach(x=>x.classList.toggle('active',x===b));run();if(active!=='all'){const h=document.getElementById(active);if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}}));run()})();
 </script>
 <script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
