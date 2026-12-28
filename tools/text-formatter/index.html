@@ -16,4 +16,5 @@ let $=x=>document.getElementById(x);
 $('go').onclick=()=>{let a=$('a').value.replace(/\r\n?/g,'\n').split('\n');if($('tr').checked)a=a.map(x=>x.trim());if($('sp').checked)a=a.map(x=>x.replace(/[\t \u00a0]+/g,' '));if($('bl').checked)a=a.filter((x,i)=>x.trim()||i===0||a[i-1].trim());$('b').value=a.join('\n').replace(/^\n+|\n+$/g,'')};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('b').value);$('copy').textContent='تم النسخ ✓'}catch{$('b').focus();$('b').select();$('copy').textContent='حدد النص وانسخه'}setTimeout(()=>$('copy').textContent='نسخ',1600)};
 })();
-</script></body></html>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=7a96ff7" defer></script>
+</body></html>
