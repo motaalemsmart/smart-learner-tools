@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#12366b">
-<title>المكتبة الرقمية | المتعلم الذكي</title>
+<title>المكتبة الرقمية التفاعلية | المتعلم الذكي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#12366b;--blue2:#1d5798;--gold:#d8ad51;--ink:#182b45;--muted:#64748b;--bg:#f3f6fb;--line:#e2e8f0}
@@ -11,24 +11,33 @@
 .sitebar{background:linear-gradient(115deg,#102b57,#1b4e87);color:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:20;box-shadow:0 5px 18px #102b5725}.sitebar a{color:#fff;text-decoration:none;font-weight:700}.sitebar .links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
 .tools{max-width:1180px;margin:20px auto 0;padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 22px #102b570b;position:sticky;top:74px;z-index:10}.tools label{display:block;font-weight:800;margin-bottom:8px}.searchrow{display:flex;gap:10px}.searchrow input{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;font:inherit}.searchrow button,.filter button{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.filter button{background:#edf3fa;color:#244b78;font-size:13px}.filter button.active{background:var(--gold);color:#172b40}.result-count{font-size:13px;color:var(--muted);margin-top:9px}
 .content{max-width:1200px;margin:22px auto 55px;padding:0 16px}.content .wp-block-group{max-width:100%}.content .wp-block-columns{display:flex;flex-wrap:wrap;gap:18px}.content .wp-block-column{flex:1 1 260px;min-width:0}.content .wp-block-group.has-background{padding:22px!important;border-radius:16px}.content h2{font-size:clamp(22px,3vw,30px)}.content h3{font-size:20px}.content p,.content li{line-height:1.9}.content .wp-block-button__link{display:inline-block;padding:10px 16px;border-radius:9px;text-decoration:none;background:var(--blue);color:#fff}.content figure{text-align:center}.content .is-layout-flex{gap:10px}.hidden-by-search{display:none!important}
+.digital-hero{position:relative;overflow:hidden;background:radial-gradient(circle at 12% 18%,#2b639e 0,transparent 34%),linear-gradient(125deg,#102b57 0%,#174b82 58%,#1d5b91 100%)!important;padding:clamp(34px,6vw,68px) 24px!important;box-shadow:0 18px 42px #12366b22}
+.digital-hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff24;border-radius:50%;left:-80px;bottom:-150px;box-shadow:0 0 0 28px #ffffff09,0 0 0 58px #ffffff07}
+.digital-hero h2{font-size:clamp(30px,5vw,48px)!important;line-height:1.35;margin:10px auto 12px!important;letter-spacing:-.5px}
+.digital-hero p{max-width:780px;margin:10px auto!important}
+.digital-hero .wp-block-image{margin:0 auto 12px!important}
+.digital-hero .wp-block-image img{width:76px!important;filter:drop-shadow(0 5px 12px #0003)}
+.digital-hero .wp-block-buttons{margin-top:22px}
+.digital-hero .wp-block-button__link{padding:12px 22px!important;box-shadow:0 5px 14px #0002}
+@media(max-width:700px){.digital-hero{padding:34px 16px!important}.digital-hero h2{font-size:30px!important}}
 @media(max-width:700px){.tools{margin:12px 10px 0;top:66px;padding:13px}.searchrow{flex-direction:column}.sitebar{padding:10px 4%}.sitebar .links{gap:9px;font-size:12px}.content{padding:0 10px}.content .wp-block-column{flex-basis:100%}}
 </style>
 </head><body>
 <header class="sitebar"><a href="https://motaalemsmart.wordpress.com/">المتعلم الذكي</a><nav class="links"><a href="https://motaalemsmart.wordpress.com/">الرئيسية</a><a href="#arabic-libraries">المكتبات العربية</a><a href="#global-libraries">المكتبات العالمية</a><a href="#reading-paths">مسارات القراءة</a><a href="https://motaalemsmart.github.io/smart-learner-tools/hub/">كل أدواتك الذكية</a></nav></header>
 <section class="tools" aria-label="البحث والتصفية في المكتبة"><label for="library-search">ابحث داخل المكتبة الرقمية</label><div class="searchrow"><input id="library-search" type="search" placeholder="اكتب اسم مكتبة أو كتاب أو مجال معرفي..."><button id="clear-search" type="button">مسح البحث</button></div><div class="filters" id="filters"><span class="filter"><button class="active" data-target="all">عرض الكل</button></span><span class="filter"><button data-target="arabic-libraries">مكتبات عربية</button></span><span class="filter"><button data-target="global-libraries">مكتبات عالمية</button></span><span class="filter"><button data-target="academic-books">كتب أكاديمية</button></span><span class="filter"><button data-target="audiobooks">كتب صوتية</button></span><span class="filter"><button data-target="ai-books">الذكاء الاصطناعي والتقنية</button></span><span class="filter"><button data-target="reading-paths">مسارات القراءة</button></span></div><div class="result-count" id="result-count" aria-live="polite">تصفح جميع أقسام ومصادر المكتبة</div></section>
 <main class="content" id="library-content"><!-- wp:group {"align":"full","style":{"color":{"background":"#12345A"},"spacing":{"padding":{"top":"42px","bottom":"42px","left":"22px","right":"22px"},"blockGap":"14px"},"border":{"radius":"22px"}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-background" style="border-radius:22px;background-color:#12345A;padding:42px 22px">
+<div class="wp-block-group alignfull has-background digital-hero" style="border-radius:22px;background-color:#12345A;padding:42px 22px">
 <!-- wp:image {"id":869,"width":"112px","sizeSlug":"medium","linkDestination":"none","align":"center"} -->
 <figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/11/motaalem-smart-logo-symbol.png?w=300" alt="شعار مدونة المتعلم الذكي: كتاب مفتوح وقبعة تخرج ونجمة ذهبية" class="wp-image-869" style="width:112px" /></figure>
 <!-- /wp:image -->
 <!-- wp:heading {"textAlign":"center","level":2,"style":{"color":{"text":"#FFFFFF"}}} -->
-<h2 class="wp-block-heading has-text-align-center has-text-color" style="color:#FFFFFF">مكتبة المتعلم الذكي</h2>
+<h2 class="wp-block-heading has-text-align-center has-text-color" style="color:#FFFFFF">المكتبة الرقمية التفاعلية</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"align":"center","fontSize":"large","style":{"color":{"text":"#FFFFFF"}}} -->
-<p class="has-text-align-center has-large-font-size has-text-color" style="color:#FFFFFF">بوابتك إلى المعرفة والقراءة واكتشاف مصادر التعلم</p>
+<p class="has-text-align-center has-large-font-size has-text-color" style="color:#FFFFFF">اكتشف عالماً من الكتب والمراجع والمصادر المعرفية في مكان واحد</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"align":"center","style":{"color":{"text":"#EAF0F8"}}} -->
-<p class="has-text-align-center has-text-color" style="color:#EAF0F8">اكتشف كتباً ومكتبات رقمية عربية وعالمية، ومراجع أكاديمية، وكتباً صوتية، ومسارات قراءة تساعدك على التعلم خطوة بخطوة.</p>
+<p class="has-text-align-center has-text-color" style="color:#EAF0F8">ابحث عن كتابك، واستكشف مكتبات عربية وعالمية، ومراجع أكاديمية وكتباً صوتية، ثم اختر مسار القراءة الذي يناسب هدفك. كل ذلك عبر تجربة تفاعلية سهلة ومنظمة.</p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center","flexWrap":"wrap"}} -->
 <div class="wp-block-buttons">
