@@ -16,9 +16,9 @@ const css=`
 *{box-sizing:border-box}
 a{color:inherit;text-decoration:none}
 .site-header{position:sticky;top:0;z-index:9999;width:100%;background:#102F59;color:#F2D27A;box-shadow:0 3px 14px rgba(0,0,0,.16)}
-.header-inner{max-width:1500px;min-height:82px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.header-inner{max-width:1500px;min-height:100px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;flex-shrink:0;color:#F2D27A;font-size:21px;font-weight:800;white-space:nowrap}
-.brand img{width:64px;height:60px;object-fit:contain;border-radius:8px}
+.brand img{width:76px;height:76px;object-fit:contain;border-radius:8px}
 .main-nav{display:flex;align-items:center;justify-content:flex-end;gap:2px;flex:1;min-width:0;flex-wrap:wrap}
 .nav-link,.nav-trigger{display:flex;align-items:center;gap:7px;padding:8px 9px;border:0;border-radius:8px;background:transparent;color:#F2D27A;font:600 15px/1.55 Cairo,Tahoma,sans-serif;white-space:nowrap;cursor:pointer}
 .nav-link:hover,.nav-trigger:hover,.nav-link:focus-visible,.nav-trigger:focus-visible{background:rgba(242,210,122,.14);color:#fff;outline:none}
@@ -41,7 +41,7 @@ a{color:inherit;text-decoration:none}
 .mobile-panel .dropdown{position:static;max-width:none;max-height:none;min-width:0;margin:3px 10px 7px 0;padding:5px 8px;border:0;border-right:2px solid #F2D27A;border-radius:0;background:rgba(0,0,0,.12);box-shadow:none}
 .mobile-panel .dropdown .dropdown{margin-right:8px}
 .site-header.mobile-open .mobile-panel{display:block}
-@media(max-width:1120px){.header-inner{gap:10px}.brand{font-size:19px}.brand img{width:55px;height:54px}.nav-link,.nav-trigger{font-size:14px;padding:7px 6px}}
+@media(max-width:1120px){.header-inner{gap:10px}.brand{font-size:19px}.brand img{width:60px;height:58px}.nav-link,.nav-trigger{font-size:14px;padding:7px 6px}}
 @media(max-width:980px){.header-inner{min-height:74px;flex-wrap:nowrap}.header-inner>.main-nav,.header-inner>.header-social{display:none}.mobile-toggle{display:block}.mobile-panel .header-social{display:flex;justify-content:center;padding:10px}.mobile-panel .dropdown{display:none}.mobile-panel details[open]>.dropdown{display:grid}}
 @media(min-width:981px){.mobile-panel{display:none!important}}
 `;
