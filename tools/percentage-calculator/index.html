@@ -8,4 +8,5 @@ let $=x=>document.getElementById(x);
 $('mode').onchange=()=>{let m=$('mode').value;$('l1').textContent=m==='of'?'النسبة (%)':m==='part'?'الجزء':'القيمة القديمة';$('l2').textContent=m==='of'?'الرقم':m==='part'?'الكل':'القيمة الجديدة'};
 $('go').onclick=()=>{let rx=$('x').value,ry=$('y').value,x=Number(rx),y=Number(ry),m=$('mode').value;if(rx.trim()===''||ry.trim()===''||!Number.isFinite(x)||!Number.isFinite(y))return $('out').textContent='أدخل قيمتين رقميتين صحيحتين.';if((m==='part'&&y===0)||(m==='change'&&x===0))return $('out').textContent='لا يمكن القسمة على صفر.';let z=m==='of'?x*y/100:m==='part'?x/y*100:(y-x)/Math.abs(x)*100;if(!Number.isFinite(z))return $('out').textContent='تعذر حساب النتيجة.';$('out').textContent='النتيجة: '+z.toLocaleString('ar-EG',{maximumFractionDigits:6})+(m==='of'?'':'%')};
 })();
-</script></body></html>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=7a96ff7" defer></script>
+</body></html>
