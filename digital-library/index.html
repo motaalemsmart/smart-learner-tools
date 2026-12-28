@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12366b">
+<title>المكتبة الرقمية | المتعلم الذكي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#12366b;--blue2:#1d5798;--gold:#d8ad51;--ink:#182b45;--muted:#64748b;--bg:#f3f6fb;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Arial,sans-serif;line-height:1.85}a{color:var(--blue)}img{max-width:100%;height:auto}
+.sitebar{background:linear-gradient(115deg,#102b57,#1b4e87);color:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:20;box-shadow:0 5px 18px #102b5725}.sitebar a{color:#fff;text-decoration:none;font-weight:700}.sitebar .links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+.tools{max-width:1180px;margin:20px auto 0;padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 22px #102b570b;position:sticky;top:74px;z-index:10}.tools label{display:block;font-weight:800;margin-bottom:8px}.searchrow{display:flex;gap:10px}.searchrow input{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;font:inherit}.searchrow button,.filter button{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.filter button{background:#edf3fa;color:#244b78;font-size:13px}.filter button.active{background:var(--gold);color:#172b40}.result-count{font-size:13px;color:var(--muted);margin-top:9px}
+.content{max-width:1200px;margin:22px auto 55px;padding:0 16px}.content .wp-block-group{max-width:100%}.content .wp-block-columns{display:flex;flex-wrap:wrap;gap:18px}.content .wp-block-column{flex:1 1 260px;min-width:0}.content .wp-block-group.has-background{padding:22px!important;border-radius:16px}.content h2{font-size:clamp(22px,3vw,30px)}.content h3{font-size:20px}.content p,.content li{line-height:1.9}.content .wp-block-button__link{display:inline-block;padding:10px 16px;border-radius:9px;text-decoration:none;background:var(--blue);color:#fff}.content figure{text-align:center}.content .is-layout-flex{gap:10px}.hidden-by-search{display:none!important}
+@media(max-width:700px){.tools{margin:12px 10px 0;top:66px;padding:13px}.searchrow{flex-direction:column}.sitebar{padding:10px 4%}.sitebar .links{gap:9px;font-size:12px}.content{padding:0 10px}.content .wp-block-column{flex-basis:100%}}
+</style>
+</head><body>
+<header class="sitebar"><a href="https://motaalemsmart.wordpress.com/">المتعلم الذكي</a><nav class="links"><a href="https://motaalemsmart.wordpress.com/">الرئيسية</a><a href="#arabic-libraries">المكتبات العربية</a><a href="#global-libraries">المكتبات العالمية</a><a href="#reading-paths">مسارات القراءة</a><a href="https://motaalemsmart.github.io/smart-learner-tools/hub/">كل أدواتك الذكية</a></nav></header>
+<section class="tools" aria-label="البحث والتصفية في المكتبة"><label for="library-search">ابحث داخل المكتبة الرقمية</label><div class="searchrow"><input id="library-search" type="search" placeholder="اكتب اسم مكتبة أو كتاب أو مجال معرفي..."><button id="clear-search" type="button">مسح البحث</button></div><div class="filters" id="filters"><span class="filter"><button class="active" data-target="all">عرض الكل</button></span><span class="filter"><button data-target="arabic-libraries">مكتبات عربية</button></span><span class="filter"><button data-target="global-libraries">مكتبات عالمية</button></span><span class="filter"><button data-target="academic-books">كتب أكاديمية</button></span><span class="filter"><button data-target="audiobooks">كتب صوتية</button></span><span class="filter"><button data-target="ai-books">الذكاء الاصطناعي والتقنية</button></span><span class="filter"><button data-target="reading-paths">مسارات القراءة</button></span></div><div class="result-count" id="result-count" aria-live="polite">تصفح جميع أقسام ومصادر المكتبة</div></section>
+<main class="content" id="library-content"><!-- wp:group {"align":"full","style":{"color":{"background":"#12345A"},"spacing":{"padding":{"top":"42px","bottom":"42px","left":"22px","right":"22px"},"blockGap":"14px"},"border":{"radius":"22px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-background" style="border-radius:22px;background-color:#12345A;padding:42px 22px">
+<!-- wp:image {"id":869,"width":"112px","sizeSlug":"medium","linkDestination":"none","align":"center"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/11/motaalem-smart-logo-symbol.png?w=300" alt="شعار مدونة المتعلم الذكي: كتاب مفتوح وقبعة تخرج ونجمة ذهبية" class="wp-image-869" style="width:112px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"textAlign":"center","level":2,"style":{"color":{"text":"#FFFFFF"}}} -->
+<h2 class="wp-block-heading has-text-align-center has-text-color" style="color:#FFFFFF">مكتبة المتعلم الذكي</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"align":"center","fontSize":"large","style":{"color":{"text":"#FFFFFF"}}} -->
+<p class="has-text-align-center has-large-font-size has-text-color" style="color:#FFFFFF">بوابتك إلى المعرفة والقراءة واكتشاف مصادر التعلم</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"align":"center","style":{"color":{"text":"#EAF0F8"}}} -->
+<p class="has-text-align-center has-text-color" style="color:#EAF0F8">اكتشف كتباً ومكتبات رقمية عربية وعالمية، ومراجع أكاديمية، وكتباً صوتية، ومسارات قراءة تساعدك على التعلم خطوة بخطوة.</p>
+<!-- /wp:paragraph -->
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center","flexWrap":"wrap"}} -->
+<div class="wp-block-buttons">
+<!-- wp:button {"url":"#arabic-libraries","style":{"color":{"background":"#D4AF37","text":"#12345A"},"border":{"radius":"10px"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="#arabic-libraries" style="border-radius:10px;color:#12345A;background-color:#D4AF37">ابدأ استكشاف الكتب</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"url":"#reading-paths","style":{"color":{"background":"#FFFFFF","text":"#12345A"},"border":{"radius":"10px"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="#reading-paths" style="border-radius:10px;color:#12345A;background-color:#FFFFFF">اكتشف مسارات القراءة</a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","style":{"color":{"background":"#F3F6FA"},"spacing":{"padding":{"top":"20px","right":"18px","bottom":"20px","left":"18px"},"blockGap":"12px"},"border":{"radius":"18px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignwide has-background" style="border-radius:18px;background-color:#F3F6FA;padding:20px 18px">
+<!-- wp:heading {"level":3,"textAlign":"center"} -->
+<h3 class="wp-block-heading has-text-align-center">تصفّح المكتبة حسب احتياجك</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"align":"center"} -->
+<p class="has-text-align-center">اختر نوع المصدر أو انتقل مباشرة إلى القسم الذي تبحث عنه.</p>
+<!-- /wp:paragraph -->
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center","flexWrap":"wrap"}} -->
+<div class="wp-block-buttons">
+<!-- wp:button {"url":"#arabic-libraries","style":{"color":{"background":"#12345A","text":"#FFFFFF"},"border":{"radius":"10px"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="#arabic-libraries" style="border-radius:10px;color:#FFFFFF;background-color:#12345A">مكتبات عربية</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"url":"#global-libraries","style":{"color":{"background":"#12345A","text":"#FFFFFF"},"border":{"radius":"10px"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="#global-libraries" style="border-radius:10px;color:#FFFFFF;background-color:#12345A">مكتبات عالمية</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"url":"#academic-books","style":{"color":{"background":"#12345A","text":"#FFFFFF"},"border":{"radius":"10px"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="#academic-books" style="border-radius:10px;color:#FFFFFF;background-color:#12345A">كتب أكاديمية</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"url":"#audiobooks","style":{"color":{"background":"#12345A","text":"#FFFFFF"},"border":{"radius":"10px"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="#audiobooks" style="border-radius:10px;color:#FFFFFF;background-color:#12345A">كتب صوتية</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"url":"#ai-books","style":{"color":{"background":"#12345A","text":"#FFFFFF"},"border":{"radius":"10px"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="#ai-books" style="border-radius:10px;color:#FFFFFF;background-color:#12345A">الذكاء الاصطناعي والتقنية</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"url":"#reading-paths","style":{"color":{"background":"#12345A","text":"#FFFFFF"},"border":{"radius":"10px"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="#reading-paths" style="border-radius:10px;color:#FFFFFF;background-color:#12345A">مسارات القراءة</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"url":"#book-of-month","style":{"color":{"background":"#D4AF37","text":"#12345A"},"border":{"radius":"10px"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="#book-of-month" style="border-radius:10px;color:#12345A;background-color:#D4AF37">كتاب الشهر</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"url":"#choose-source","style":{"color":{"background":"#12345A","text":"#FFFFFF"},"border":{"radius":"10px"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="#choose-source" style="border-radius:10px;color:#FFFFFF;background-color:#12345A">دليل اختيار المصدر</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"url":"#book-request","style":{"color":{"background":"#12345A","text":"#FFFFFF"},"border":{"radius":"10px"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" href="#book-request" style="border-radius:10px;color:#FFFFFF;background-color:#12345A">رشّح كتاباً</a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+</div>
+<!-- /wp:group --><!-- wp:paragraph {"align":"full"} -->
+<p class="alignfull"><strong>تنبيه قبل الاستخدام:</strong> وجود الكتاب على الإنترنت لا يعني بالضرورة أنه مجاني للتنزيل. بعض المنصات تتيح القراءة المفتوحة، وبعضها يقدم استعارة رقمية أو معاينة محدودة أو محتوى يتطلب التسجيل. احترم حقوق النشر وشروط كل موقع، واستخدم روابط الناشرين والمكتبات الرسمية.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"style":{"color":{"background":"#F1F6FF"},"spacing":{"padding":{"top":"24px","right":"24px","bottom":"24px","left":"24px"},"blockGap":"12px"},"border":{"radius":"18px"}},"layout":{"type":"constrained"},"align":"full"} -->
+<div class="wp-block-group alignfull has-background" style="border-radius:18px;background-color:#F1F6FF;padding-top:24px;padding-right:24px;padding-bottom:24px;padding-left:24px">
+<!-- wp:heading {"level":2,"anchor":"arabic-libraries"} -->
+<h2 class="wp-block-heading" id="arabic-libraries">ابدأ من هنا: كتب ومكتبات عربية</h2>
+<!-- /wp:heading -->
+<!-- wp:columns {"align":"wide","isStackedOnMobile":true,"style":{"spacing":{"blockGap":{"left":"20px","top":"20px"}}}} -->
+<div class="wp-block-columns alignwide">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1908,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-hindawi.jpg.png" alt="شعار مؤسسة هنداوي – رمز تعريفي للمكتبة العربية" class="wp-image-1908" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://www.hindawi.org/books/" target="_blank" rel="noopener noreferrer">مؤسسة هنداوي</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>مكتبة عربية مجانية تضم كتباً في الأدب والعلوم والتاريخ والفكر ومجالات المعرفة المختلفة. تحقق من صفحة كل كتاب لمعرفة صيغ القراءة والتنزيل المتاحة.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1909,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-alexandria-dar.jpg" alt="صورة تعريفية بمستودع الأصول الرقمية في مكتبة الإسكندرية" class="wp-image-1909" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://dar.bibalex.org/" target="_blank" rel="noopener noreferrer">مستودع الأصول الرقمية – مكتبة الإسكندرية</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>مستودع رقمي تابع لمكتبة الإسكندرية يتيح البحث في مجموعاتها الرقمية. الكتب التي انتهت حقوق ملكيتها متاحة بالكامل عبر الإنترنت، أما الكتب التي ما زالت محمية بحقوق النشر فقد يقتصر الاطلاع عليها على مبنى المكتبة؛ لذلك لا تفترض أن كل كتاب متاح للتنزيل من خارجها. <a href="https://www.bibalex.org/ar/project/details?documentid=233" target="_blank" rel="noopener noreferrer">اقرأ سياسة الإتاحة الرسمية</a>.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1924,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-misr-public-library.png" alt="أيقونة تعريفية بموقع مكتبة مصر العامة" class="wp-image-1924" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://www.mpl.org.eg/" target="_blank" rel="noopener noreferrer">مكتبة مصر العامة</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>شبكة مكتبات عامة تقدم خدمات القراءة والاطلاع والأنشطة الثقافية. استخدم الموقع للتعرف على الفروع والخدمات المتاحة، ولا تعتبر وجود الكتاب في الفهرس تصريحاً بتنزيل نسخة رقمية.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+<!-- wp:columns {"align":"wide","isStackedOnMobile":true,"style":{"spacing":{"blockGap":{"left":"20px","top":"20px"}}}} -->
+<div class="wp-block-columns alignwide">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1925,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-arabic-collections-online.png" alt="أيقونة تعريفية بالموقع الرسمي للمجموعات العربية على الإنترنت" class="wp-image-1925" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://dlib.nyu.edu/aco/" target="_blank" rel="noopener noreferrer">Arabic Collections Online – المكتبة العربية الرقمية</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>مشروع رقمي مفتوح يتيح الوصول إلى كتب عربية من مجموعات مكتبات بحثية، ويضم موضوعات أدبية وعلمية وإنسانية وتراثية. مناسب للطلاب والباحثين ومحبي الكتب العربية القديمة. <a href="https://dlib.nyu.edu/aco/about/" target="_blank" rel="noopener noreferrer">تعرف على المشروع وطبيعة مجموعته</a>.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1910,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-egyptian-knowledge-bank.jpg.png" alt="صورة تعريفية ببنك المعرفة المصري" class="wp-image-1910" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://www.ekb.eg/" target="_blank" rel="noopener noreferrer">بنك المعرفة المصري</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>بوابة مصرية للوصول إلى مصادر تعليمية وبحثية وقواعد بيانات ومواد معرفية. قد تتطلب بعض الخدمات التسجيل أو شروط استخدام محددة؛ راجع تعليمات الدخول داخل الموقع.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"color":{"background":"#F1F8F2"},"spacing":{"padding":{"top":"24px","right":"24px","bottom":"24px","left":"24px"},"blockGap":"12px"},"border":{"radius":"18px"}},"layout":{"type":"constrained"},"align":"full"} -->
+<div class="wp-block-group alignfull has-background" style="border-radius:18px;background-color:#F1F8F2;padding-top:24px;padding-right:24px;padding-bottom:24px;padding-left:24px">
+<!-- wp:heading {"level":2,"anchor":"global-libraries"} -->
+<h2 class="wp-block-heading" id="global-libraries">مكتبات رقمية عالمية وكتب مجانية</h2>
+<!-- /wp:heading -->
+<!-- wp:columns {"align":"wide","isStackedOnMobile":true,"style":{"spacing":{"blockGap":{"left":"20px","top":"20px"}}}} -->
+<div class="wp-block-columns alignwide">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1911,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-project-gutenberg.jpg" alt="الشعار التعريفي لمشروع غوتنبرغ للكتب الرقمية" class="wp-image-1911" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://www.gutenberg.org/" target="_blank" rel="noopener noreferrer">Project Gutenberg</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>من أشهر مكتبات الكتب الإلكترونية المجانية، وتركز على الأعمال التي أصبحت ضمن الملكية العامة وفق القواعد التي تعتمدها المنصة. تتوفر صيغ متعددة للقراءة والتنزيل. انتبه إلى اختلاف قوانين حقوق النشر بين البلدان.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1912,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-open-library.jpg" alt="لقطة تعريفية بواجهة Open Library ورفوف الكتب الرقمية" class="wp-image-1912" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://openlibrary.org/" target="_blank" rel="noopener noreferrer">Open Library</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>فهرس ومشروع مكتبة رقمية يساعدك على اكتشاف الكتب ومعلومات الطبعات والمؤلفين. بعض الكتب يمكن قراءتها أو استعارتها رقمياً، بينما قد تقتصر سجلات أخرى على البيانات الببليوغرافية.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+<!-- wp:columns {"align":"wide","isStackedOnMobile":true,"style":{"spacing":{"blockGap":{"left":"20px","top":"20px"}}}} -->
+<div class="wp-block-columns alignwide">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1913,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-library-of-congress.jpg.png" alt="الشعار التعريفي للمجموعات الرقمية بمكتبة الكونغرس" class="wp-image-1913" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://www.loc.gov/collections/" target="_blank" rel="noopener noreferrer">مجموعات مكتبة الكونغرس الرقمية</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>مجموعات رقمية غنية تضم كتباً وصحفاً ومخطوطات وخرائط وصوراً ومواد تاريخية. راجع بيان الحقوق والاستخدام المرفق بكل مادة قبل إعادة نشرها.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1928,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-gallica.png" alt="أيقونة تعريفية بموقع Gallica للمكتبة الرقمية الفرنسية" class="wp-image-1928" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://gallica.bnf.fr/" target="_blank" rel="noopener noreferrer">Gallica – المكتبة الوطنية الفرنسية الرقمية</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>مكتبة رقمية تابعة للمكتبة الوطنية الفرنسية، تضم كتباً وصحفاً ومخطوطات وخرائط وصوراً ومواد تاريخية، مع أدوات بحث وتصفح متعددة.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+<!-- wp:columns {"align":"wide","isStackedOnMobile":true,"style":{"spacing":{"blockGap":{"left":"20px","top":"20px"}}}} -->
+<div class="wp-block-columns alignwide">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1923,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-internet-archive.png" alt="الشعار التعريفي لمنصة Internet Archive للأرشفة والمكتبات الرقمية" class="wp-image-1923" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://archive.org/details/texts" target="_blank" rel="noopener noreferrer">Internet Archive – Texts</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>أرشيف واسع للكتب والنصوص والمواد التاريخية. بعض المواد متاحة للتنزيل المفتوح، وبعض الكتب متاح للاستعارة الرقمية أو بشروط وصول مختلفة؛ افحص صفحة الكتاب قبل الاعتماد عليه.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1914,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-europeana.jpg.png" alt="الشعار التعريفي لمنصة Europeana للتراث الثقافي الرقمي" class="wp-image-1914" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://www.europeana.eu/" target="_blank" rel="noopener noreferrer">Europeana</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>بوابة أوروبية تجمع مواد رقمية من مكتبات ومتاحف وأرشيفات، بما فيها الكتب والمخطوطات والصور والوثائق. تختلف حقوق الاستخدام والإتاحة من مادة إلى أخرى.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+<!-- wp:columns {"align":"wide","isStackedOnMobile":true,"style":{"spacing":{"blockGap":{"left":"20px","top":"20px"}}}} -->
+<div class="wp-block-columns alignwide">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1915,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-hathitrust.jpg" alt="الشعار التعريفي لمكتبة HathiTrust الرقمية" class="wp-image-1915" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://www.hathitrust.org/" target="_blank" rel="noopener noreferrer">HathiTrust Digital Library</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>مستودع تعاوني لمجموعات مكتبات جامعية وبحثية. تتفاوت إمكانية الاطلاع على النص الكامل بحسب حقوق النشر وموقع المستخدم ونوع المادة.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1916,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-qatar-digital-library.jpg" alt="الشعار التعريفي لمكتبة قطر الرقمية" class="wp-image-1916" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://www.qdl.qa/en" target="_blank" rel="noopener noreferrer">Qatar Digital Library – مكتبة قطر الرقمية</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>مصدر رقمي مهم لتاريخ الخليج والمنطقة، يضم وثائق وأرشيفات وخرائط ومخطوطات وصوراً، مع شروحات وسياق تاريخي بالعربية والإنجليزية.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"color":{"background":"#F7F2FC"},"spacing":{"padding":{"top":"24px","right":"24px","bottom":"24px","left":"24px"},"blockGap":"12px"},"border":{"radius":"18px"}},"layout":{"type":"constrained"},"align":"full"} -->
+<div class="wp-block-group alignfull has-background" style="border-radius:18px;background-color:#F7F2FC;padding-top:24px;padding-right:24px;padding-bottom:24px;padding-left:24px">
+<!-- wp:heading {"level":2,"anchor":"academic-books"} -->
+<h2 class="wp-block-heading" id="academic-books">كتب أكاديمية ومراجع وكتب دراسية مفتوحة</h2>
+<!-- /wp:heading -->
+<!-- wp:columns {"align":"wide","isStackedOnMobile":true,"style":{"spacing":{"blockGap":{"left":"20px","top":"20px"}}}} -->
+<div class="wp-block-columns alignwide">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1917,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-doab.jpg.png" alt="شعار دليل الكتب مفتوحة الوصول DOAB" class="wp-image-1917" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://www.doabooks.org/" target="_blank" rel="noopener noreferrer">Directory of Open Access Books (DOAB)</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>دليل للكتب الأكاديمية المنشورة بنظام الوصول المفتوح من ناشرين علميين. مفيد للباحثين والطلاب، ويمكن البحث حسب الموضوع والناشر.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1918,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-open-textbook-library.jpg" alt="الشعار التعريفي لمكتبة الكتب الدراسية المفتوحة" class="wp-image-1918" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://open.umn.edu/opentextbooks" target="_blank" rel="noopener noreferrer">Open Textbook Library</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>كتب دراسية مفتوحة في تخصصات جامعية متعددة، وتوضح صفحات الكتب معلومات عن المراجعة والتراخيص وإمكانية إعادة الاستخدام.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+<!-- wp:columns {"align":"wide","isStackedOnMobile":true,"style":{"spacing":{"blockGap":{"left":"20px","top":"20px"}}}} -->
+<div class="wp-block-columns alignwide">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1919,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-oapen.jpg" alt="الشعار التعريفي لمكتبة OAPEN للكتب الأكاديمية المفتوحة" class="wp-image-1919" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://www.oapen.org/" target="_blank" rel="noopener noreferrer">OAPEN Library</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>مكتبة للكتب الأكاديمية مفتوحة الوصول، مع حضور ملحوظ للعلوم الإنسانية والاجتماعية. تحقق من صفحة الكتاب لمعرفة الترخيص وصيغ الاستخدام.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1920,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-google-books.jpg" alt="الشعار التعريفي لخدمة Google Books" class="wp-image-1920" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://books.google.com/" target="_blank" rel="noopener noreferrer">Google Books</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>أداة لاكتشاف الكتب والبحث داخلها. قد تجد كتاباً كاملاً إذا كان متاحاً ضمن الملكية العامة أو بإذن الناشر، وقد تجد معاينة جزئية أو بيانات الكتاب فقط.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"color":{"background":"#FFF5ED"},"spacing":{"padding":{"top":"24px","right":"24px","bottom":"24px","left":"24px"},"blockGap":"12px"},"border":{"radius":"18px"}},"layout":{"type":"constrained"},"align":"full"} -->
+<div class="wp-block-group alignfull has-background" style="border-radius:18px;background-color:#FFF5ED;padding-top:24px;padding-right:24px;padding-bottom:24px;padding-left:24px">
+<!-- wp:heading {"level":2,"anchor":"audiobooks"} -->
+<h2 class="wp-block-heading" id="audiobooks">الكتب الصوتية ومصادر الاستماع</h2>
+<!-- /wp:heading -->
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1921,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-librivox.jpg.png" alt="أيقونة LibriVox للكتب الصوتية المجانية" class="wp-image-1921" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://librivox.org/" target="_blank" rel="noopener noreferrer">LibriVox</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>مكتبة كتب صوتية يقرأها متطوعون، وتركز على النصوص التي أصبحت ضمن الملكية العامة وفق سياسة المشروع. مناسبة للاستماع أثناء التنقل أو ممارسة اللغة.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"color":{"background":"#EFF8F8"},"spacing":{"padding":{"top":"24px","right":"24px","bottom":"24px","left":"24px"},"blockGap":"12px"},"border":{"radius":"18px"}},"layout":{"type":"constrained"},"align":"full"} -->
+<div class="wp-block-group alignfull has-background" style="border-radius:18px;background-color:#EFF8F8;padding-top:24px;padding-right:24px;padding-bottom:24px;padding-left:24px">
+<!-- wp:heading {"level":2,"anchor":"ai-books"} -->
+<h2 class="wp-block-heading" id="ai-books">كتب ومراجع الذكاء الاصطناعي والتقنية</h2>
+<!-- /wp:heading -->
+<!-- wp:columns {"align":"wide","isStackedOnMobile":true,"style":{"spacing":{"blockGap":{"left":"20px","top":"20px"}}}} -->
+<div class="wp-block-columns alignwide">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1927,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-artificial-intelligence-book.png" alt="أيقونة الموقع الجامعي الذي يستضيف النص الكامل لكتاب أسس الذكاء الاصطناعي" class="wp-image-1927" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://www.cs.ubc.ca/~poole/aibook/3e/html/ArtInt3e.html" target="_blank" rel="noopener noreferrer">Artificial Intelligence: Foundations of Computational Agents – الطبعة الثالثة</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>كتاب أكاديمي شامل للمؤلفين David L. Poole وAlan K. Mackworth، يشرح أسس الذكاء الاصطناعي والوكلاء الحاسوبيين والتعلم الآلي والشبكات العصبية والتعلم العميق. النص الكامل متاح للقراءة عبر الإنترنت بإذن الناشر، مع ترخيص يقيّد الاستخدام التجاري والأعمال المشتقة؛ راجع الترخيص قبل إعادة الاستخدام.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1926,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/library-machine-learning-systems.png" alt="أيقونة الموقع الرسمي لكتاب Machine Learning Systems" class="wp-image-1926" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://mlsysbook.ai/" target="_blank" rel="noopener noreferrer">Machine Learning Systems – كتاب هندسة أنظمة التعلم الآلي</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>كتاب مفتوح للقراءة عبر الإنترنت عن بناء أنظمة التعلم الآلي وتحسينها ونشرها، مناسب لمن يريد الانتقال من المفاهيم إلى الجانب الهندسي والتطبيقي. يتضمن المشروع مجلدات ومواد مرافقة، وبعض الأجزاء ما زالت قيد الإعداد؛ تحقق من حالة كل مجلد قبل البدء.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFFFFF"},"spacing":{"padding":{"top":"18px","right":"18px","bottom":"18px","left":"18px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFFFFF;padding:18px">
+<!-- wp:image {"id":1934,"sizeSlug":"medium","linkDestination":"none","align":"center","width":"140px"} -->
+<figure class="wp-block-image aligncenter size-medium is-resized"><img src="https://motaalemsmart.wordpress.com/wp-content/uploads/2026/12/the-alignment-problem-brian-christian-cover.png?w=300" alt="الغلاف الأصلي لكتاب The Alignment Problem: Machine Learning and Human Values للمؤلف Brian Christian" class="wp-image-1934" style="width:140px" /></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><a href="https://atlantic-books.co.uk/book/the-alignment-problem/" target="_blank" rel="noopener noreferrer">The Alignment Problem – مشكلة توافق الذكاء الاصطناعي مع القيم الإنسانية</a></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>كتاب للمؤلف Brian Christian يستكشف التحديات التي تظهر عندما تتعلم أنظمة الذكاء الاصطناعي من البيانات وتتخذ قرارات تؤثر في البشر، مثل التحيز والإنصاف ومدى توافق نتائج الأنظمة مع القيم والأهداف الإنسانية. يضيف الكتاب منظوراً أخلاقياً وإنسانياً مكملاً للكتابين السابقين. تتوفر منه طبعات ورقية وإلكترونية؛ راجع صفحة الناشر لمعرفة الصيغ وشروط الإتاحة.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"color":{"background":"#F7F2FC"},"spacing":{"padding":{"top":"28px","right":"24px","bottom":"28px","left":"24px"},"blockGap":"16px"},"border":{"radius":"18px"}},"layout":{"type":"constrained"},"align":"full"} -->
+<div class="wp-block-group alignfull has-background" style="border-radius:18px;background-color:#F7F2FC;padding-top:28px;padding-right:24px;padding-bottom:28px;padding-left:24px">
+<!-- wp:heading {"level":2,"anchor":"reading-paths"} -->
+<h2 class="wp-block-heading" id="reading-paths">مسارات القراءة المقترحة: ابدأ بخطوات واضحة</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>إذا كنت محتاراً من أين تبدأ، اختر المسار الأقرب إلى هدفك. هذه المسارات لا تفترض شراء كتب؛ بل تجمع بين مصادر المكتبة والدورات والمواد التعليمية المتاحة، مع ترتيب مقترح يساعدك على التقدم خطوة بعد خطوة.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns {"align":"full","isStackedOnMobile":true,"style":{"spacing":{"blockGap":{"left":"20px","top":"16px"}}}} -->
+<div class="wp-block-columns alignfull">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#F1F6FF"},"spacing":{"padding":{"top":"20px","right":"20px","bottom":"20px","left":"20px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#F1F6FF;padding:20px">
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1. مسار المبتدئ في الذكاء الاصطناعي</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p><strong>الهدف:</strong> فهم المفاهيم الأساسية، ثم تجربة أدوات الذكاء الاصطناعي واستخدامها بمسؤولية. <strong>المستوى:</strong> مبتدئ، ولا يحتاج إلى خبرة برمجية.</p>
+<!-- /wp:paragraph -->
+<!-- wp:list -->
+<ul><li>ابدأ بدورة <a href="https://motaalemsmart.wordpress.com/courses/ai-beginners/">الذكاء الاصطناعي للمبتدئين</a> لفهم المفاهيم الأساسية.</li><li>تعرّف على الأدوات واستخداماتها من <a href="https://motaalemsmart.wordpress.com/ai-tools-directory/">دليل مواقع وأدوات الذكاء الاصطناعي</a>.</li><li>اختر أداة واحدة، وطبّق بها مهمة بسيطة مثل تلخيص نص أو تنظيم أفكار.</li><li>تحقق من المعلومات المهمة بالرجوع إلى مصادر موثوقة، ولا تشارك بيانات شخصية أو سرية.</li></ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#F1F8F2"},"spacing":{"padding":{"top":"20px","right":"20px","bottom":"20px","left":"20px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#F1F8F2;padding:20px">
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">2. مسار مهارات الدراسة والتعلّم</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p><strong>الهدف:</strong> بناء عادات مذاكرة فعّالة وتحسين الفهم والتذكر وتنظيم الوقت. <strong>المستوى:</strong> مناسب للطلاب والمتعلمين ذاتياً.</p>
+<!-- /wp:paragraph -->
+<!-- wp:list -->
+<ul><li>ابدأ بدورة <a href="https://motaalemsmart.wordpress.com/courses/study-skills/">مهارات الدراسة والتعلّم</a>.</li><li>جرّب الاسترجاع النشط والمراجعة المتباعدة بدلاً من الاكتفاء بإعادة القراءة.</li><li>استخدم أدوات الذكاء الاصطناعي لطرح الأسئلة وشرح المفاهيم، لا لنسخ الإجابات دون فهم.</li><li>ضع خطة أسبوعية قصيرة، وقيّم ما تعلمته في نهاية كل أسبوع.</li></ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+<!-- wp:columns {"align":"full","isStackedOnMobile":true,"style":{"spacing":{"blockGap":{"left":"20px","top":"16px"}}}} -->
+<div class="wp-block-columns alignfull">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFF9E9"},"spacing":{"padding":{"top":"20px","right":"20px","bottom":"20px","left":"20px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFF9E9;padding:20px">
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">3. مسار الثقافة العامة والقراءة</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p><strong>الهدف:</strong> تكوين عادة قراءة مستمرة وتوسيع المعرفة في الأدب والتاريخ والعلوم والفكر. <strong>المستوى:</strong> جميع المستويات.</p>
+<!-- /wp:paragraph -->
+<!-- wp:list -->
+<ul><li>اختر موضوعاً يثير اهتمامك، وابدأ بكتاب قصير أو فصل واحد أسبوعياً.</li><li>استكشف <a href="https://motaalemsmart.wordpress.com/digital-library/#arabic-libraries">المكتبات العربية</a> للعثور على كتب باللغة العربية.</li><li>انتقل إلى <a href="https://motaalemsmart.wordpress.com/digital-library/#global-libraries">المكتبات العالمية</a> لاكتشاف الكتب الكلاسيكية والمصادر الأجنبية.</li><li>دوّن ثلاث أفكار جديدة بعد كل قراءة، واكتب سؤالاً واحداً تريد البحث عنه لاحقاً.</li></ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"color":{"background":"#FFF5ED"},"spacing":{"padding":{"top":"20px","right":"20px","bottom":"20px","left":"20px"},"blockGap":"10px"},"border":{"radius":"14px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:14px;background-color:#FFF5ED;padding:20px">
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">4. مسار المهارات المهنية والعمل الحر</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p><strong>الهدف:</strong> تجهيز أساس مهني عملي وبناء مهارات تساعدك على التقديم للوظائف أو بدء العمل الحر. <strong>المستوى:</strong> مبتدئ إلى متوسط.</p>
+<!-- /wp:paragraph -->
+<!-- wp:list -->
+<ul><li>ابدأ بتحديد مهارة واحدة مطلوبة تريد تطويرها، مثل الكتابة أو التصميم أو إدارة المحتوى.</li><li>جهّز سيرتك الذاتية من خلال دورة <a href="https://motaalemsmart.wordpress.com/courses/cv-job-application/">السيرة الذاتية والتقديم للوظائف</a>.</li><li>تعرّف على أساسيات <a href="https://motaalemsmart.wordpress.com/courses/freelancing/">العمل الحر</a> وكيفية عرض خدماتك والتواصل مع العملاء.</li><li>أنجز نموذج عمل صغيراً لعرض مهارتك، ثم حسّنه بناءً على الملاحظات.</li></ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+
+
+<!-- wp:paragraph -->
+<p><strong>اقتراح للتطبيق:</strong> لا تبدأ المسارات الأربعة معاً. اختر مساراً واحداً، وحدد له وقتاً ثابتاً كل أسبوع، ثم انتقل إلى غيره عندما تنجز خطواته الأساسية.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group --><!-- wp:group {"style":{"color":{"background":"#EFF8F8"},"spacing":{"padding":{"top":"28px","right":"24px","bottom":"28px","left":"24px"},"blockGap":"14px"},"border":{"radius":"18px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:18px;background-color:#EFF8F8;padding-top:28px;padding-right:24px;padding-bottom:28px;padding-left:24px">
+<!-- wp:heading {"level":2,"anchor":"book-of-month"} -->
+<h2 class="wp-block-heading" id="book-of-month">كتاب الشهر – ديسمبر 2026</h2>
+<!-- /wp:heading -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">مطالعات علمية – علي مصطفى مشرفة</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p><strong>ترشيح هذا الشهر:</strong> نفتح نافذة على العلم باللغة العربية مع كتاب يجمع مقالات علمية مبسطة للعالِم المصري علي مصطفى مشرفة. يتناول موضوعات مثل الأرض والكون والشمس والضوء والذرة والطاقة، ويقرب أفكاراً علمية متنوعة إلى القارئ غير المتخصص.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><strong>لماذا اخترناه؟</strong> لأنه يجمع بين المعرفة العلمية والقراءة الثقافية، ويمنح القارئ فرصة للتعرف إلى تاريخ التفكير العلمي باللغة العربية من خلال مقالات قصيرة ومتنوعة.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><strong>مناسب لـ:</strong> محبي العلوم والثقافة العامة والقراء الذين يرغبون في توسيع معارفهم دون البدء بكتاب تقني متخصص.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><strong>طريقة قراءة مقترحة:</strong> اقرأ مقالاً أو موضوعاً في كل جلسة، وسجّل فكرة علمية جديدة وسؤالاً واحداً تبحث عن إجابته. تذكّر أن بعض التفسيرات العلمية في الكتب القديمة تعكس زمن كتابتها، لذا قارن المعلومات العلمية المتخصصة بمراجع حديثة عند الحاجة.</p>
+<!-- /wp:paragraph -->
+<!-- wp:buttons -->
+<div class="wp-block-buttons">
+<!-- wp:button {"url":"https://www.safahat.org/books/28471509/","target":"_blank","rel":"noopener noreferrer"} -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://www.safahat.org/books/28471509/" target="_blank" rel="noopener noreferrer">اقرأ الكتاب مجاناً من مؤسسة هنداوي</a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+<!-- wp:paragraph -->
+<p><small><strong>الإتاحة:</strong> تذكر صفحة الناشر أن نص الكتاب يقع في نطاق الملكية العامة، وأن النسخة متاحة مجاناً بصيغ PDF وePub وKFX. نحن نربط بالصفحة الرسمية ولا نعيد رفع نسخة الكتاب.</small></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group --><!-- wp:group {"style":{"color":{"background":"#FFF9E9"},"spacing":{"padding":{"top":"24px","right":"24px","bottom":"24px","left":"24px"},"blockGap":"12px"},"border":{"radius":"18px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:18px;background-color:#FFF9E9;padding-top:24px;padding-right:24px;padding-bottom:24px;padding-left:24px">
+<!-- wp:heading {"level":2,"anchor":"choose-source"} -->
+<h2 class="wp-block-heading" id="choose-source">كيف تختار المصدر المناسب؟</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul><li>للكتب العربية المفتوحة: ابدأ بهنداوي وArabic Collections Online.</li><li>للكلاسيكيات والأعمال القديمة: جرّب Project Gutenberg.</li><li>للمخطوطات والوثائق والمواد التاريخية: استخدم مكتبة الكونغرس وEuropeana وGallica ومكتبة قطر الرقمية.</li><li>للمراجع الأكاديمية: ابدأ بـ DOAB وOAPEN ومكتبة الكتب الدراسية المفتوحة.</li><li>للكتاب الصوتي: تصفح LibriVox.</li></ul>
+<!-- /wp:list -->
+
+
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"color":{"background":"#FCEFF3"},"spacing":{"padding":{"top":"24px","right":"24px","bottom":"24px","left":"24px"},"blockGap":"12px"},"border":{"radius":"18px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-background" style="border-radius:18px;background-color:#FCEFF3;padding-top:24px;padding-right:24px;padding-bottom:24px;padding-left:24px">
+<!-- wp:heading {"level":2,"anchor":"book-request"} -->
+<h2 class="wp-block-heading" id="book-request">هل تريد ترشيح كتاب؟</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>سنضيف إلى هذه المكتبة ترشيحات كتب مختارة وموضوعات جديدة بصورة دورية. أخبرنا باسم المجال الذي تبحث عنه، وسنساعدك في الوصول إلى مصادر موثوقة وإتاحة قانونية واضحة.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>مكتبة المتعلم الذكي – بوابتك إلى المعرفة.</strong></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</main>
+<script>
+(()=>{const input=document.getElementById('library-search'),clear=document.getElementById('clear-search'),buttons=[...document.querySelectorAll('#filters button')],main=document.getElementById('library-content'),count=document.getElementById('result-count');let active='all';const sections=[...main.querySelectorAll('h2[id]')].map(h=>({id:h.id,heading:h,section:h.closest('.wp-block-group')||h.parentElement}));function run(){const q=input.value.trim().toLocaleLowerCase();let shown=0;const columns=[...main.querySelectorAll('.wp-block-column')];columns.forEach(el=>{const ok=!q||el.innerText.toLocaleLowerCase().includes(q);el.classList.toggle('hidden-by-search',!ok);if(ok)shown++});const groups=[...main.querySelectorAll('.wp-block-columns')];groups.forEach(g=>{const visible=[...g.querySelectorAll('.wp-block-column')].some(c=>!c.classList.contains('hidden-by-search'));g.classList.toggle('hidden-by-search',!visible)});sections.forEach(s=>{const match=active==='all'||s.id===active;const next=s.section; if(next && next!==main) next.classList.toggle('hidden-by-search',!match || (!!q && !next.innerText.toLocaleLowerCase().includes(q)))});count.textContent=q?'نتائج البحث: '+shown+' من بطاقات المصادر':'تصفح أقسام المكتبة ومصادرها';}input.addEventListener('input',()=>{active='all';buttons.forEach(b=>b.classList.toggle('active',b.dataset.target==='all'));run()});clear.addEventListener('click',()=>{input.value='';active='all';buttons.forEach(b=>b.classList.toggle('active',b.dataset.target==='all'));run();input.focus()});buttons.forEach(b=>b.addEventListener('click',()=>{active=b.dataset.target;input.value='';buttons.forEach(x=>x.classList.toggle('active',x===b));run();if(active!=='all'){const h=document.getElementById(active);if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}}));run()})();
+</script>
+<script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=fc975536" defer></script>
+</body></html>
