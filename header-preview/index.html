@@ -58,4 +58,5 @@ toggle.addEventListener('click',()=>{const open=header.classList.toggle('mobile-
 document.querySelectorAll('details.nav-item').forEach(item=>item.addEventListener('toggle',()=>{if(item.open){const siblings=[...item.parentElement.children].filter(x=>x.matches('details.nav-item'));siblings.forEach(s=>{if(s!==item)s.open=false})}}));
 document.addEventListener('click',e=>{if(!header.contains(e.target))document.querySelectorAll('details.nav-item').forEach(x=>x.open=false)});
 </script>
+<script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=7a96ff7" defer></script>
 </body></html>
