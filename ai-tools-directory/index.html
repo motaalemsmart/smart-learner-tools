@@ -24,6 +24,8 @@ main{width:min(1180px,calc(100% - 28px));margin:26px auto 42px}.toolbar{display:
 .go{color:var(--blue2);font-size:12px;font-weight:800}.go b{color:var(--gold);font-size:17px}
 .save{border:1px solid var(--line);background:#fff;color:#7b8794;border-radius:9px;padding:5px 9px;font:700 11px Cairo,sans-serif;cursor:pointer}.save.saved{background:#fff8e7;border-color:#e7c66d;color:#8a6412}
 .empty{display:none;text-align:center;padding:32px 15px;background:#fff;border:1px dashed #cbd7e3;border-radius:14px;color:var(--muted)}
+.guide{margin:30px 0 22px}.guide h2{margin:0 0 13px;color:var(--blue);font-size:21px}.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.guide-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}.guide-card>span{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#fff5d9;color:#8a6412;font-weight:800}.guide-card h3{margin:8px 0 4px;color:var(--blue);font-size:15px}.guide-card p{margin:0;color:var(--muted);font-size:12px}.guide .learn-title{margin-top:23px}.learning-links{display:flex;flex-wrap:wrap;gap:9px}.learning-links a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--blue);font-size:12px;font-weight:700}.learning-links a:hover{border-color:var(--gold);background:#fffaf0}
+@media(max-width:650px){.guide-grid{grid-template-columns:1fr}.guide h2{font-size:19px}}
 .notice{margin-top:24px;padding:14px 16px;border-right:4px solid var(--gold);border-radius:12px;background:#fff;color:var(--muted);font-size:12px}
 footer{text-align:center;padding:20px 15px 30px;color:var(--muted);font-size:12px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.hero{padding:30px 14px 25px}.hero p{font-size:13px}.search-wrap input{height:51px;font-size:14px}.toolbar{display:block}.toolbar p{margin-top:3px}.grid{grid-template-columns:1fr;gap:10px}.card{min-height:0;padding:14px}.filters{gap:6px}.filter,.favorites-toggle{padding:7px 11px}.controls{align-items:stretch}.favorites-toggle{align-self:flex-start}}
@@ -35,6 +37,22 @@ footer{text-align:center;padding:20px 15px 30px;color:var(--muted);font-size:12p
 <main><div class="toolbar"><h2>استكشف الأدوات</h2><p id="count" aria-live="polite">يتم تحميل الدليل…</p></div>
 <div class="controls"><div class="filters" id="filters"><button class="filter active" data-category="all">كل المجالات</button><button class="filter" data-category="ai-assistants">المساعدات الذكية والمحادثة</button><button class="filter" data-category="ai-research">البحث العلمي والمصادر</button><button class="filter" data-category="ai-design">إنشاء الصور والتصميم</button><button class="filter" data-category="ai-video-audio">الفيديو والصوت</button><button class="filter" data-category="ai-writing">الكتابة والترجمة</button><button class="filter" data-category="ai-coding">البرمجة وبناء التطبيقات</button><button class="filter" data-category="ai-education">التعليم والتعلّم</button><button class="filter" data-category="ai-productivity">الإنتاجية وإدارة الأعمال</button></div><button class="favorites-toggle" id="favorites">☆ أدواتي المفضلة</button></div>
 <div class="grid" id="grid"></div><div class="empty" id="empty">لم نعثر على أدوات تطابق بحثك. جرّب كلمة أخرى أو اختر مجالاً مختلفاً.</div>
+<section class="guide">
+<h2>كيف تختار الأداة المناسبة؟</h2>
+<div class="guide-grid">
+<article class="guide-card"><span>١</span><h3>حدّد مهمتك</h3><p>اختر ما تريد إنجازه أولاً: تعلّم، بحث، كتابة، تصميم، فيديو، برمجة أو تنظيم العمل.</p></article>
+<article class="guide-card"><span>٢</span><h3>قارن قبل التسجيل</h3><p>راجع حدود الاستخدام واللغات المدعومة ومتطلبات الحساب والأسعار الحالية في الموقع الرسمي.</p></article>
+<article class="guide-card"><span>٣</span><h3>اختبر النتيجة</h3><p>جرّب مهمة صغيرة واقعية، وقارن الدقة وسهولة الاستخدام وجودة العربية قبل الاعتماد على الأداة.</p></article>
+</div>
+<h2 class="learn-title">انتقل من اكتشاف الأدوات إلى التعلّم والتطبيق</h2>
+<div class="learning-links">
+<a href="https://motaalemsmart.wordpress.com/courses/canva-complete-course/">تعلم Canva من الصفر إلى الاحتراف ↗</a>
+<a href="https://motaalemsmart.wordpress.com/courses/google-tools-course/">أدوات Google من الصفر ↗</a>
+<a href="https://motaalemsmart.wordpress.com/courses/content-creation-from-zero/">صناعة المحتوى من الصفر ↗</a>
+<a href="https://motaalemsmart.wordpress.com/courses/cv-job-application/">السيرة الذاتية والتقديم للوظائف ↗</a>
+<a href="https://motaalemsmart.wordpress.com/courses/freelancing-from-zero/">العمل الحر من الصفر ↗</a>
+</div>
+</section>
 <div class="notice"><strong>تنبيه مهم:</strong> تتغير الخطط والأسعار والخصائص وتوفر الخدمات حسب البلد والحساب. تحقق من الموقع الرسمي قبل التسجيل أو الدفع، ولا ترفع بيانات شخصية أو ملفات حساسة إلا بعد مراجعة سياسة الخصوصية. وجود خطة مجانية لا يعني أن جميع الخصائص مجانية.</div></main>
 <footer>المتعلم الذكي · نتعلم بذكاء، ونطور مهاراتنا، ونصنع مستقبلاً أفضل.</footer>
 <script>
