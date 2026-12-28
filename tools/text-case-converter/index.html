@@ -16,4 +16,5 @@ let a=document.querySelector('#a'),b=document.querySelector('#b'),copy=document.
 document.querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>{let v=a.value,k=x.dataset.x;b.value=k==='u'?v.toUpperCase():k==='l'?v.toLowerCase():k==='t'?v.toLowerCase().replace(/\b\p{L}/gu,c=>c.toUpperCase()):v.toLowerCase().replace(/(^\s*|[.!?؟]\s+)(\p{L})/gu,(m,p,c)=>p+c.toUpperCase())});
 copy.onclick=async()=>{try{await navigator.clipboard.writeText(b.value);copy.textContent='تم النسخ ✓'}catch{b.focus();b.select();copy.textContent='حدد النص وانسخه'}setTimeout(()=>copy.textContent='نسخ',1600)};
 })();
-</script></body></html>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=7a96ff7" defer></script>
+</body></html>
