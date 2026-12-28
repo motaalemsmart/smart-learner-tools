@@ -55,6 +55,7 @@ const header=el("header","site-header"),inner=el("div","header-inner"),brand=el(
 toggle.addEventListener("click",()=>{const open=header.classList.toggle("mobile-open");toggle.textContent=open?"×":"☰";toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"إغلاق القائمة":"فتح القائمة");});
 root.querySelectorAll("details.nav-item").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)[...d.parentElement.children].filter(x=>x!==d&&x.matches("details.nav-item")).forEach(x=>x.open=false);}));
 document.addEventListener("click",e=>{if(!this.contains(e.target))root.querySelectorAll("details[open]").forEach(d=>d.open=false);});
-cleanLegacyHeader();}});}
+cleanLegacyHeader();}});
+if(!document.querySelector("motaalem-global-header")){const host=document.createElement("motaalem-global-header");document.body.insertBefore(host,document.body.firstChild);}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
 })();
