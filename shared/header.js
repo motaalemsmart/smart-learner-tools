@@ -9,7 +9,7 @@
    const root=this.attachShadow({mode:'open'});
    const font=document.createElement('link');
    font.rel='stylesheet';
-   font.href='https://fonts.googleapis.com/css2?family=Beiruti:wght@400;500;600;700;800&display=swap';
+   font.href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap';
    const style=document.createElement('style');
    style.textContent=HEADER_CSS;
    root.append(font,style);
