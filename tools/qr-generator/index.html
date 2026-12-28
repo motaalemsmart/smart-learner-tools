@@ -9,4 +9,5 @@ if(!loaded){sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net
 $('go').onclick=()=>{if(!$('data').value.trim())return $('msg').textContent='أدخل نصًا أولًا.';if(!window.QRCode)return $('msg').textContent=failed?'فشل تحميل المكتبة؛ أعد تحميل الصفحة بعد التحقق من الاتصال.':'انتظر تحميل المكتبة.';const size=Number($('size').value);if(!Number.isInteger(size)||size<80||size>1000)return $('msg').textContent='اختر حجمًا بين 80 و1000 بكسل.';$('qr').replaceChildren();try{new QRCode($('qr'),{text:$('data').value,width:size,height:size,colorDark:'#123b68',colorLight:'#fff'});$('msg').textContent='اختبر الرمز بهاتفك قبل استخدامه.'}catch(e){$('msg').textContent='تعذر إنشاء الرمز؛ قلّل حجم النص وحاول مجددًا.'}};
 $('save').onclick=()=>{try{let im=$('qr').querySelector('img'),c=$('qr').querySelector('canvas'),url=im?.src||(c?c.toDataURL('image/png'):null);if(!url)return $('msg').textContent='أنشئ الرمز أولًا.';let a=document.createElement('a');a.href=url;a.download='smart-learner-qr.png';a.click()}catch(e){$('msg').textContent='تعذر حفظ الرمز؛ حاول إنشاءه مرة أخرى.'}};
 })();
-</script></body></html>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=7a96ff7" defer></script>
+</body></html>
