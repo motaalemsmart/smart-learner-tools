@@ -68,5 +68,5 @@ function render(){const q=search.value.trim().toLocaleLowerCase(),saved=getSaved
 buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;favoritesOnly=false;favButton.classList.remove('active');buttons.forEach(x=>x.classList.toggle('active',x===b));render()}));
 search.addEventListener('input',render);favButton.addEventListener('click',()=>{favoritesOnly=!favoritesOnly;favButton.classList.toggle('active',favoritesOnly);if(favoritesOnly){category='all';buttons.forEach(x=>x.classList.toggle('active',x.dataset.category==='all'))}render()});
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(!b)return;const url=b.dataset.save,saved=getSaved(),next=saved.includes(url)?saved.filter(x=>x!==url):[...saved,url];setSaved(next);render()});render();
-</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=ai-directory-20261228" defer></script>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=wp-header-20261228" defer></script>
 </body></html>
