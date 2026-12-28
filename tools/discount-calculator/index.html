@@ -7,5 +7,5 @@
 let $=x=>document.getElementById(x);
 $('go').onclick=()=>{let rp=$('p').value,rr=$('r').value,p=Number(rp),r=Number(rr);if(rp.trim()===''||rr.trim()===''||!Number.isFinite(p)||!Number.isFinite(r)||p<0||r<0||r>100)return $('msg').textContent='أدخل سعرًا صحيحًا غير سالب وخصمًا بين 0 و100.';let s=p*r/100;$('s').textContent=s.toLocaleString('ar-EG',{maximumFractionDigits:2});$('f').textContent=(p-s).toLocaleString('ar-EG',{maximumFractionDigits:2});$('msg').textContent='تم الحساب.'};
 })();
-</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=7a96ff7" defer></script>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=wp-header-20261228" defer></script>
 </body></html>
