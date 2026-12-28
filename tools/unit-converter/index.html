@@ -9,5 +9,5 @@ function fill(){let ks=$('t').value==='temp'?['C','F','K']:Object.keys(sets[$('t
 $('t').onchange=fill;fill();
 $('go').onclick=()=>{let raw=$('v').value,v=Number(raw),a=$('a').value,b=$('b').value,t=$('t').value,z;if(raw.trim()===''||!Number.isFinite(v))return $('out').textContent='أدخل قيمة رقمية صحيحة.';if(t==='temp'){let c=a==='C'?v:a==='F'?(v-32)*5/9:v-273.15;if(c < -273.15-1e-9)return $('out').textContent='درجة الحرارة أقل من الصفر المطلق؛ راجع القيمة.';z=b==='C'?c:b==='F'?c*9/5+32:c+273.15;if(b==='K'&&z<0)z=0}else z=v*sets[t][a]/sets[t][b];if(!Number.isFinite(z))return $('out').textContent='تعذر إجراء التحويل لهذه القيمة.';$('out').textContent=z.toLocaleString('ar-EG',{maximumFractionDigits:8})+' '+names[b]};
 })();
-</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=7a96ff7" defer></script>
+</script><script src="https://motaalemsmart.github.io/smart-learner-tools/shared/header.js?v=wp-header-20261228" defer></script>
 </body></html>
